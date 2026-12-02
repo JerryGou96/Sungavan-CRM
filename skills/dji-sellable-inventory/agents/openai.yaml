@@ -1,0 +1,13 @@
+interface:
+  display_name: DJI 可售库存
+  short_description: 从最新订单表提取可售库存，核对售价、箱规和 ETA 并生成英文客户图
+  default_prompt: 使用 $dji-sellable-inventory，根据最新上传的客户订单 Excel 生成可售库存图，匹配报价总表售价并单独反馈异常。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
