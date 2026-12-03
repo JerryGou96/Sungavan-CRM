@@ -1,0 +1,32 @@
+# 本地数据库与运行产物（绝不提交，含使用者自己的业务数据）
+data/crm.sqlite3
+data/*.sqlite3
+data/*.sqlite3-*
+data/quote_prices.csv
+data/output/
+data/import/
+data/export/
+data/backup_*
+src/osd_inbox/*
+src/outstanding_html/
+src/outstanding_png/
+src/quote_png_v2/
+src/*.png
+src/*.xlsx
+src/last_diff.json
+src/preview_tdoc_*.json
+src/backup_*.json
+src/backup_*.csv
+
+# 环境与密钥
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+
+# 系统
+.DS_Store

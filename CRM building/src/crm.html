@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html data-page-node-id="zIIPW8UqwnWRCAEsUdiTBP" lang="zh-CN">
+<head data-page-node-id="pHrjnMGxESLLkdxXn14dMX">
+<script data-page-node-id="iG5ARA03IrNo3VwxLo65sV" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="zO25sTeLvhhL8Vj7taUqUC" charset="UTF-8">
+<meta data-page-node-id="I3kbwGwqy6fpjGDnHvcaJh" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="bP3Vn7VM2p7sh4f9sULCvR" data-pnid-children="qX9UHKo2mettoLJ8OUftAY">销售 CRM 工作台</title>
+<style data-page-node-id="hRwg3jqg5NmCX3YrosEMt9" data-pnid-children="rWBr62zFk7oUtqRoVG2PLC">
+:root{
+  --blue:#185FA5; --blue-d:#0C447C; --blue-l:#E6F1FB; --blue-m:#85B7EB;
+  --bg:#F4F7FB; --card:#FFFFFF; --line:#E3E9F2;
+  --t1:#1B2733; --t2:#5A6B7C; --t3:#93A1B0;
+  --ok:#0F6E56; --ok-bg:#E1F5EE; --warn:#854F0B; --warn-bg:#FAEEDA; --red:#A32D2D; --red-bg:#FCEBEB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--t1);font-size:14px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+header{background:linear-gradient(0deg,#185FA5,#185FA5);border-radius:14px;padding:20px 22px;color:#fff;margin-bottom:16px}
+header h1{font-size:20px;font-weight:600;letter-spacing:.5px}
+header .sub{font-size:12px;opacity:.85;margin-top:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;background:var(--card);padding:6px;border-radius:12px;border:1px solid var(--line)}
+.tab{flex:1;min-width:88px;text-align:center;padding:9px 6px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--t2);border:none;background:none}
+.tab.on{background:var(--blue);color:#fff;font-weight:500}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:14px;font-weight:600;color:var(--blue-d);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.card h2 .hint{font-size:12px;color:var(--t3);font-weight:400}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .lb{font-size:12px;color:var(--t2)}
+.kpi .vl{font-size:22px;font-weight:600;color:var(--blue-d);margin-top:4px;line-height:1.2}
+.kpi .ex{font-size:11px;color:var(--t3);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--t2);padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap;background:#FAFCFE}
+td{padding:8px;border-bottom:1px solid #F0F4F9;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.tbl-scroll{max-height:520px;overflow:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;background:var(--blue-l);color:var(--blue-d);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.red{background:var(--red-bg);color:var(--red)}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bar-row .nm{width:130px;font-size:12px;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-row .tr{flex:1;height:16px;background:#EEF3F9;border-radius:8px;overflow:hidden}
+.bar-row .fl{height:100%;background:var(--blue-m);border-radius:8px}
+.bar-row .vv{width:96px;text-align:right;font-size:12px;color:var(--blue-d);font-weight:500}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select,textarea,button{font-family:inherit;font-size:13px}
+input[type=text],input[type=date],input[type=number],select,textarea{padding:7px 10px;border:1px solid #D6DFEA;border-radius:8px;background:#fff;color:var(--t1);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-m)}
+label{font-size:12px;color:var(--t2);display:block;margin-bottom:4px}
+.fld{margin-bottom:10px}
+.btn{background:var(--blue);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--blue-d)}
+.btn:disabled{background:#A9BDD1;cursor:not-allowed}
+.btn.gh{background:#fff;color:var(--blue-d);border:1px solid #D6DFEA}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.msg{font-size:12px;margin-top:8px;display:none}
+.msg.ok{color:var(--ok);display:block}
+.msg.err{color:var(--red);display:block}
+.empty{color:var(--t3);font-size:13px;padding:14px 0;text-align:center}
+.quote-box{background:var(--blue-l);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:13px;color:var(--blue-d)}
+.quote-box b{font-size:16px}
+.note{font-size:12px;color:var(--t2);background:#FAFCFE;border-left:3px solid var(--blue-m);padding:8px 12px;border-radius:0 8px 8px 0;margin-bottom:12px}
+.email-box{display:flex;flex-direction:column;gap:10px}
+.email-box label{font-size:12px;color:var(--t2);font-weight:600}
+.email-box input[type=text],.email-box textarea{width:100%;box-sizing:border-box}
+.email-box textarea{min-height:220px;line-height:1.6;resize:vertical;font-family:inherit}
+.email-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.osd-preview table{border-collapse:collapse;font-size:13px;background:#fff;width:100%;table-layout:fixed}
+.osd-preview th{background:#DFE7F0;color:#1F2937;font-weight:700;padding:9px 10px;border:1px solid #6B7A8F;text-align:center;font-size:12.5px;white-space:normal}
+.osd-preview th.prod{text-align:left}
+.osd-preview td{padding:8px 10px;border:1px solid #6B7A8F;vertical-align:middle;background:#fff;color:#111}
+.osd-preview .osd-num{text-align:right;font-variant-numeric:tabular-nums}
+.osd-preview .osd-ctr{text-align:center}
+.osd-preview td.prod{text-align:left;word-break:break-word}
+.osd-preview .osd-total td{background:#DFE7F0;font-weight:700;border:1px solid #6B7A8F}
+.osd-preview .osd-merge{vertical-align:middle;text-align:center;font-weight:600}
+
+  ol.steps { margin: 0; padding-left: 22px; line-height: 1.9; }
+  ol.steps li { margin-bottom: 2px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  #ag-fab{position:fixed;right:24px;bottom:24px;z-index:9998;width:54px;height:54px;border-radius:27px;background:#2563EB;color:#fff;border:none;cursor:pointer;font-size:13px;font-weight:500;box-shadow:0 2px 12px rgba(20,50,90,.20)}
+  #ag-fab:hover{background:#1D4ED8}
+  #ag-panel{position:fixed;right:24px;bottom:88px;z-index:9999;width:382px;max-width:calc(100vw - 32px);height:min(560px,calc(100vh - 120px));background:#fff;border:1px solid #D5DEEA;border-radius:14px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px rgba(20,50,90,.16);font-size:13px}
+  #ag-panel.on{display:flex}
+  #ag-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #E5EAF1;background:#F7FAFE}
+  #ag-head b{font-size:14px;color:#1F2937;font-weight:500}
+  #ag-head .sub{display:block;font-size:11px;color:#5A6B7C;margin-top:2px}
+  #ag-close{background:none;border:none;font-size:20px;color:#5A6B7C;cursor:pointer;line-height:1;padding:0 4px}
+  #ag-msgs{flex:1;overflow:auto;padding:12px 14px;background:#fff}
+  .ag-msg{margin:8px 0;padding:9px 11px;border-radius:10px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-size:13px}
+  .ag-me{background:#E6F1FB;color:#0C447C;margin-left:34px}
+  .ag-ai{background:#F1F5FB;color:#1F2937;margin-right:34px}
+  .ag-sys{background:#FAEEDA;color:#633806;font-size:12px}
+  .ag-ts{display:block;font-size:10px;color:#8895A7;margin-top:4px}
+  #ag-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid #EEF2F7;background:#FCFDFE}
+  #ag-quick button{font-size:11px;padding:5px 9px;border:1px solid #C9D8EA;background:#fff;color:#185FA5;border-radius:14px;cursor:pointer}
+  #ag-quick button:hover{background:#E6F1FB}
+  #ag-input-row{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #E5EAF1}
+  #ag-input{flex:1;min-width:0;padding:9px 10px;border:1px solid #C9D8EA;border-radius:8px;font-size:13px;outline:none}
+  #ag-send{padding:9px 14px;border:none;background:#2563EB;color:#fff;border-radius:8px;cursor:pointer;font-size:13px}
+  #ag-form{padding:10px 12px;border-top:1px solid #E5EAF1;background:#FAFCFE;display:none}
+  #ag-form.on{display:block}
+  #ag-form h3{margin:0 0 8px;font-size:13px;font-weight:500;color:#1F2937}
+  #ag-form .row{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+  #ag-form input,#ag-form select{padding:6px 8px;border:1px solid #C9D8EA;border-radius:6px;font-size:12px;flex:1;min-width:88px}
+  #ag-form .act{display:flex;gap:6px;justify-content:flex-end}
+  #ag-form button{padding:6px 12px;border-radius:6px;border:1px solid #C9D8EA;background:#fff;cursor:pointer;font-size:12px}
+  #ag-form button.go{background:#2563EB;color:#fff;border-color:#2563EB}
+</style>
+</head>
+<body data-page-node-id="CoYX8sCPjYS5McSX0uOg5H">
+<div data-page-node-id="D8H2DTk3bwVBuOfAbEWpvn" class="wrap">
+  <header data-page-node-id="ab25HzZ74FRwhgjdEaDSfd">
+    <h1 data-page-node-id="xExyfXV8s1pL5efViInzaL"><!--pnid:RQetUegJuYRvnfCGVrkBHP-->销售 CRM 工作台</h1>
+    <div data-page-node-id="qNKJRl2loyjzrxL2kz2Lar" class="sub"><!--pnid:vHpoQmDEgoLG12InzY6BER-->客户 · 订单 · 回款 · 库存 · 分客户报价 · 历史成交价 · 基准报价 · 未履约订单　|　数据实时读写资料库数据表 <span data-page-node-id="eScghRCpN3NQ4pwKk04SGk" id="hdr-sync" style="margin-left:8px; color:#2563EB; font-weight:600"></span></div>
+  </header>
+
+  <div data-page-node-id="ufbZd7UlmYtBw5pk8sOHQ6" class="tabs">
+    <button data-page-node-id="n5VfGDeC9nIt8TX1fQxVg9" class="tab on" data-tab="ov"><!--pnid:mPgxy40Jb5N2qOsrMTtbW2-->概览</button>
+    <button data-page-node-id="cvCcGnq0JLHEvtewpFUzWR" class="tab" data-tab="ord"><!--pnid:h0rJIbD8CGIOkM464b1jYm-->订单</button>
+    <button data-page-node-id="qUWBeLu0BH1oHYHSnFWO0z" class="tab" data-tab="pay"><!--pnid:WIbVqk6VYBfRsc8JdnMTZ7-->回款</button>
+    <button data-page-node-id="I6dO9koF2qat3CbgmemB59" class="tab" data-tab="inv"><!--pnid:iyA31UAZkNUZFtCGMj3OxJ-->库存</button>
+    <button data-page-node-id="Boi0zhwY7nkoxpUws1CNB1" class="tab" data-tab="prc"><!--pnid:cBB1oU5IcLHVBMHUhGWTjR-->客户报价</button>
+    <button data-page-node-id="dHTmwWazdfniPdV0Lkx6Kd" class="tab" data-tab="hist"><!--pnid:2mRIStLe1bBrVIfv6LAqHY-->历史成交价</button>
+    <button data-page-node-id="uTv378tiLrF7wNI2xGt7tz" class="tab" data-tab="base"><!--pnid:XNVr9FaULwAOyYWL0gbu1I-->基准报价 / 箱规</button>
+    <button data-page-node-id="AjjXOCQj8U9SznE50X4ZZ9" class="tab" data-tab="ctc"><!--pnid:nprdNR4smoMAGFiQM6w9W5-->客户联系人</button>
+    <button data-page-node-id="q5vtFbdzNXHzb3lWdeuSdi" class="tab" data-tab="add"><!--pnid:SMc4GlzN0sytVjhvo3fYKm-->录入 / 跟进</button>
+    <button data-page-node-id="ab9VLx6ltnFgdC78IivycF" class="tab" data-tab="sync"><!--pnid:b0TxTVblSG1rx6Rvnw4E6r-->每日同步</button>
+    <button data-page-node-id="LqdVtuHLe8MQeM2IMmUBk5" class="tab" data-tab="unf"><!--pnid:TlAKsuS9TOzz1e87TrtGzq-->未履约订单</button>
+  </div>
+
+  <!--pnid:N7iiavboeINuGlaBOgEduh--><!-- 概览 -->
+  <div data-page-node-id="l4ZMaeydZwiQvaNg0rZo1g" class="panel on" id="p-ov">
+    <div data-page-node-id="XoRKD7Zi61ybNJMyjzYFVs" class="kpis">
+      <div data-page-node-id="nkzQtSwMZkYVCIZaPwFpvC" class="kpi"><div data-page-node-id="k6Ko5GX7xYyozzfWQzeyWj" class="lb"><!--pnid:3hcGu0PaDh4AXKveU94oEz-->累计订单额</div><div data-page-node-id="8ssLHT4DOlfi91cjb2ihyD" class="vl" data-sp-bindable="database" data-sp-database-id="pmbpu6H9ZTEOasM7J80G2C" id="k-ordamt"><!--pnid:aUsOvXjNB3zIWYbEENdEwt-->—</div><div data-page-node-id="d2qbkmZV4HQhPugTjSpXqe" class="ex" id="k-ordcnt"></div></div>
+      <div data-page-node-id="1J1ARxkJBhT3LiYnwXcRlo" class="kpi"><div data-page-node-id="Do4E56RD27cUXdlcY4c86O" class="lb"><!--pnid:tgwTZG62viNXIQdul1zrTV-->累计已回款</div><div data-page-node-id="sBLRtvNSCE36MGJa8HWl9F" class="vl" data-sp-bindable="database" data-sp-database-id="TeGqPobi3s1st7GoF3PeBY" id="k-paid"><!--pnid:cw7ibys7Os1kBpkGQnAIGC-->—</div><div data-page-node-id="H0gjpN1VEs50yHu26HX2wX" class="ex"><!--pnid:mgOxRa9kXVPT2TzShfbskp-->回款表实收</div></div>
+      <div data-page-node-id="u7fjabkgVpJKx5EEfZqx4J" class="kpi"><div data-page-node-id="SD1WA5VZbBkbwimr8p2Dwi" class="lb"><!--pnid:jtcJocsF0oGNFVcSJLJSnK-->待回款</div><div data-page-node-id="l9ndlGEDs7KdvTPHZvgQj4" class="vl" data-sp-bindable="database" data-sp-database-id="TeGqPobi3s1st7GoF3PeBY" id="k-unpaid" style="color:#A32D2D"><!--pnid:dItaauTSIM2w2IC6eQhADx-->—</div><div data-page-node-id="Y4riWoylXeClu0tRbaXsTQ" class="ex"><!--pnid:kYyAqgE4NDkvTyWuJl5hc1-->订单额 − 已回款</div></div>
+      <div data-page-node-id="1y2sImp56eZKCW9mpHf9vn" class="kpi"><div data-page-node-id="nyDBr4CfktrUE18QvqHODl" class="lb"><!--pnid:mPZWjCO99szTblmDAAm0ul-->客户数</div><div data-page-node-id="mZSsg05RbbVQbjMbz5Vt3b" class="vl" data-sp-bindable="database" data-sp-database-id="mAieGRu9CJg5tFtnDDZpxF" id="k-cust"><!--pnid:OT2voi4b4G1eJeamzDpXKl-->—</div><div data-page-node-id="EvlNAjD37LcXtUInePosIF" class="ex"><!--pnid:qf9KOl0oaVaKfg5clkWLPW-->客户表</div></div>
+      <div data-page-node-id="OuJZGdFCLk2IXIrWhlfVu1" class="kpi"><div data-page-node-id="xRn0qXyamrGqZllWTCqhYa" class="lb"><!--pnid:W6rGbHWlPyqE40y3fj1Sm5-->在库数量</div><div data-page-node-id="Gcvhoh0znyntaM1mdKn2pT" class="vl" data-sp-bindable="database" data-sp-database-id="MBjGrKW7bzSzgA8xtPrtN9" id="k-inv"><!--pnid:fWCtr7hvsdEgN2ke7bLmLe-->—</div><div data-page-node-id="lrRCAJJQxLkvpDoCWRqF0d" class="ex" id="k-invsku"></div></div>
+      <div data-page-node-id="umqLiTjuxCzkVJEBIL3pBc" class="kpi"><div data-page-node-id="oW80BYiWMrNcH5eQJ78nHQ" class="lb"><!--pnid:osmBmnnbFPlQHcy6wzjJYw-->待发货订单</div><div data-page-node-id="jCdpUnEDmjMhbaC3BOIKPI" class="vl" data-sp-bindable="database" data-sp-database-id="pmbpu6H9ZTEOasM7J80G2C" id="k-todo"><!--pnid:4EZb6GBQqDsImni1hoVglJ-->—</div><div data-page-node-id="Tsx43eKnfZt5oWalYfnvsn" class="ex"><!--pnid:UtZLVooWRoNL6uITPhhAqY-->欠数 &gt; 0</div></div>
+    </div>
+
+    <div data-page-node-id="esjUTEXcu5z0rAZs2SiDTi" class="grid2">
+      <div data-page-node-id="CRnCmCiXfJR9gN1JYVHmY6" class="card">
+        <h2 data-page-node-id="DvDHX3b2mV8x1Zq7N8NAcN"><!--pnid:YxinFCiHuAdDChc6C0iFDi-->客户业绩榜 <span data-page-node-id="E9yNsoEJhtOmNtecE2jrh4" class="hint"><!--pnid:yD755y1UwMKuAVoMIpG7Ua-->按订单金额</span></h2>
+        <div data-page-node-id="TlyuBNlTYwpNCP0FY7oFHA" id="rank-cust"><div data-page-node-id="nTeMlOms4s57KYxwtoLqYq" class="empty"><!--pnid:R800aAl4FrXAtkEMkhrQag-->加载中…</div></div>
+      </div>
+      <div data-page-node-id="LPIgZTFGSQp9FcJpAN0fMg" class="card">
+        <h2 data-page-node-id="rEa7Igp93RlKvTvlNqSizw"><!--pnid:bAwEiiPITyMOQtfug4Bb6g-->订单回款进度</h2>
+        <div data-page-node-id="aqJ2HTDkEg2ieZeeU0v7As" id="pay-prog"><div data-page-node-id="H801crGUd7CMbk5v6xKLoy" class="empty"><!--pnid:UGshuPoyymdjLrprkbU4Lz-->加载中…</div></div>
+      </div>
+    </div>
+
+    <div data-page-node-id="9sZ52sjit8TGyOKGZZTw5g" class="grid2">
+      <div data-page-node-id="IHxYnsnSCcOjlN0Jg4V4Ec" class="card">
+        <h2 data-page-node-id="nztyxIi9qgaRinlOYgI7PP"><!--pnid:1ZbtIbb18X6KNTxTb4LTtJ-->订单状态分布</h2>
+        <div data-page-node-id="rxQCc8QuoNW0iEQuAGQSt0" id="dist-status"><div data-page-node-id="TKQeYGSpeh2XInxxBpjhlp" class="empty"><!--pnid:MaD4AsxZxsVfqKvL0RixCm-->加载中…</div></div>
+      </div>
+      <div data-page-node-id="iRdcnrgp2N1j65Dhasm6qt" class="card">
+        <h2 data-page-node-id="CuRw3TR1KYPhiVx9ZpMUQe"><!--pnid:98e0OIVBR4hO5SXLXlqo9N-->待跟进客户 <span data-page-node-id="L3VcUE1RjyKzKsKVpFhZCS" class="hint"><!--pnid:Rk8ccLKNJGIZXG53WoBa5q-->按下次跟进日期</span></h2>
+        <div data-page-node-id="tHo1e1bAT6R5Bjnz9f8S0b" id="follow-list"><div data-page-node-id="ElueOFRf3ZvWToS6GSe5oy" class="empty"><!--pnid:wSO5jEA067x4KgmuqWSddW-->加载中…</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!--pnid:htQhPrAuqaI6RCwAhcqyWg--><!-- 订单 -->
+  <div data-page-node-id="XaBfO1tdpFlD8DaKERXY3Q" class="panel" id="p-ord">
+    <div data-page-node-id="lLRjXsouAmOIpYSA7EkzAS" class="card">
+      <h2 data-page-node-id="hJM8KWGX4Rm6RJuExCM59D"><!--pnid:6eJjzfYVPCDkKyNHN74z3F-->订单明细 <span data-page-node-id="f8XgFdNpyhL8MiZ8gWbS9T" class="hint" id="ord-cnt"></span></h2>
+      <div data-page-node-id="YIayjBGgCkcJDsiXy6SAEb" class="ctrl">
+        <select data-page-node-id="jbE3NJ2erDjnuezSCQBe8r" id="f-cust"><option data-page-node-id="5nGy4M8zBSVPuIaO3Rf0i7" value><!--pnid:QqEc1DH1f4L7BPjsWkVYCg-->全部客户</option></select>
+        <select data-page-node-id="1nKvt415MhuekwR6jjxQRc" id="f-status"><option data-page-node-id="bMdP7FY6vkH1VT1PInvIaf" value><!--pnid:LF9ntYo1XadhR8UtgzSnHz-->全部状态</option></select>
+        <select data-page-node-id="9LUjsolewdbdBGZeRlKlWc" id="f-pay"><option data-page-node-id="1By1JEQLnOzP2q2kkCexpG" value><!--pnid:TPcBm41CrjTySmC02woBur-->全部回款状态</option></select>
+        <input data-page-node-id="LELhkCLTsW2vFquwUBP1Ja" id="f-kw" placeholder="搜 PO / PI / 型号" type="text" style="min-width:180px">
+        <button data-page-node-id="rtNU0QseUq5bpRnOHqJul1" class="btn gh" id="f-reset"><!--pnid:wL8Awes2BPLU3XyhkMt4Ts-->重置</button>
+      </div>
+      <div data-page-node-id="LQBcofNKwhREK63Un8ttXJ" class="tbl-scroll">
+        <table data-page-node-id="SWW0uhZeTZlqxRlGgc1lcJ">
+          <thead data-page-node-id="fhoVZRWnalvNFOAi9grqwU"><tr data-page-node-id="ShM8hOztYD5jvFMYu2xUpG"><th data-page-node-id="9tq2RmbZCdvGtJv3oBRB1m"><!--pnid:VbZr8tOD1XyBkyGaeypQ7v-->签约日期</th><th data-page-node-id="GzStmnCnM1n2A1UOzDX8WD"><!--pnid:BNSsW4hxjsWqZbxy6qPL7j-->客户</th><th data-page-node-id="pvtQ3VNId2VjcJAuwfIr5n"><!--pnid:bPTXEizFB8q8lrTZvx8TUu-->PO</th><th data-page-node-id="s6sDyuMIq8NJfcFXJAhkwJ"><!--pnid:ZCUerQC5PSVxUPg3PbDCRW-->PI编号</th><th data-page-node-id="EAt1T3kWcKm8WXGLTqXIya"><!--pnid:Td1nMrzZS789L3aFcG9ZuW-->产品型号</th><th data-page-node-id="ylzEygRwiJfqohbUSRuGj7"><!--pnid:Bi2orP8OR5uuSsh6R6nDwe-->数量</th><th data-page-node-id="4QEh0b0D6FoV0aA4UNnmXM"><!--pnid:LIO9iBv1MFhboHCD9xJLAV-->订单金额</th><th data-page-node-id="4HU5fc2SqM1MqLkuFyeGSH"><!--pnid:koQycVlfJz4BSuus76oFKW-->订单状态</th><th data-page-node-id="pGwv4kKDB3UV54aJtugkVF"><!--pnid:NLW8HsypEpEkAIHlMEM5dw-->回款</th><th data-page-node-id="baQSfIikHMjx3rixEGX6th"><!--pnid:NsWyFKp8qmtbTbj2KHWiwy-->欠数</th><th data-page-node-id="ZyBbVSrcAuszCK3SLl2yIT"><!--pnid:YMJpDmoxH2UZqcKS684Nok-->追踪号</th><th data-page-node-id="ISLCijQCnFrpdOf7uvfatI"><!--pnid:Q4jbvIBLyGcLkxvOH8QjLl-->物流信息</th><th data-page-node-id="Levi5zgjMEtEX3vnz6hZG4"><!--pnid:voS2nbMrnFAWJaXxkbsYkr-->是否签收</th><th data-page-node-id="FqXfFRIv6HOtYfTRzv9ZLd"><!--pnid:k6GmMShdrNacAxspzoLbPB-->最后更新</th></tr></thead>
+          <tbody data-page-node-id="aGRT17z2VMAGXUdQAXqhgZ" id="tb-ord"><tr data-page-node-id="xfkNA8tdueVAeGGoXMKCoS"><td data-page-node-id="Xn0VFCeiKyHuUROU9BQrgp" class="empty" colspan="13"><!--pnid:YtZzJ82lBoccDv69PjphUb-->加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!--pnid:vivJiMauS02czByq2vPO1f--><!-- 回款 -->
+  <div data-page-node-id="scXhZUkRo4sD5PlOO4LqdW" class="panel" id="p-pay">
+    <div data-page-node-id="LefrP7uUv9vxn5coczS61y" class="card">
+      <h2 data-page-node-id="IJUj6tit1xDXYmH903wUhV"><!--pnid:onZCHt7FBRKNmrO0W3ttNM-->回款情况 <span data-page-node-id="sXyP3ioZm2URSJx1Y5siTL" class="hint" id="pay-cnt"></span></h2>
+      <div data-page-node-id="A5iP8G5Zlh191Wnh5TLZkl" class="ctrl">
+        <select data-page-node-id="lDaRlFSNtdYDiRqmBXhRpx" id="pf-cust"><option data-page-node-id="HYwkED2imIUC5BkKUxHuSN" value><!--pnid:8u91MK6MvP1izGLY7VT7Jk-->全部客户</option></select>
+        <select data-page-node-id="kPgMKkqjLiEaHvF1KLYgVH" id="pf-status"><option data-page-node-id="BA2AIEEWlqEdCkxnXX4HiS" value><!--pnid:uFyQk9iEnDM26gHCBCFhW8-->全部状态</option></select>
+        <input data-page-node-id="I48mKGQovDmn8sKt7Kpi6O" id="pf-kw" placeholder="搜关联订单" type="text" style="min-width:180px">
+      </div>
+      <div data-page-node-id="sMMsUXJ2yZlkSxEGmWLynC" class="tbl-scroll">
+        <table data-page-node-id="WtympsMMy3BcE6ftCWVtBX">
+          <thead data-page-node-id="s8gzMPq7WKaTRsQUlGCCIo"><tr data-page-node-id="FYHatRXSZezbc4aGBuGZTZ"><th data-page-node-id="p0cItOQNh7PR3KQK0FD6go"><!--pnid:Mf27FpV5hZuOXGxMx9EA4t-->关联订单</th><th data-page-node-id="lIGMwKXPn9qveajCGly6A7"><!--pnid:UfOH7xfhz8np5Bd2yc9bQn-->客户</th><th data-page-node-id="ojBxDg0nt4rCcPLbSzsi5G"><!--pnid:8vhIXVGjIwKnQBW215Emq0-->订单金额</th><th data-page-node-id="IEP10uFspvnoT7BLokZ4ZL"><!--pnid:a7ET3UgzxZ6dhboW7uh9EG-->回款金额</th><th data-page-node-id="LwuSii4y0MvNMdU0m8v88U"><!--pnid:qVjm2TUoCS9zl7havZQaPe-->回款日期</th><th data-page-node-id="oOiOXnMYGbPRENLTGXiLNg"><!--pnid:0SjweChQYUvyx26j5STWHx-->方式</th><th data-page-node-id="Jw1WxPYj8EucOXi8xhBI8v"><!--pnid:6IckoyAbe15btR9KCDgYaO-->状态</th><th data-page-node-id="t25j7p8h2PvxQGKMyeUVSr"><!--pnid:RivGvPkQ7JIskUmw88CTIt-->备注</th><th data-page-node-id="y6apCuUOha552cMjtUYuEp"><!--pnid:8syOoKYCWfvLWtxpfBuFMJ-->最后更新</th></tr></thead>
+          <tbody data-page-node-id="sjRQFfpco8l6FfMafFWYNi" id="tb-pay"><tr data-page-node-id="fnBRDLqqLxZ8n5ixrsbwOr"><td data-page-node-id="vvi7DYbGtbSRRXkXS5q3AZ" class="empty" colspan="8"><!--pnid:JwAAqvtTKjLkIqjnv1SgOY-->加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-page-node-id="9F1BuNbRYJ4oT96rXEOZH9" class="card" id="osd-card">
+      <h2 data-page-node-id="6zX1BCIY3RQqrngZoXgpzL"><!--pnid:LWzjiCnZDEnPoSBKpt6Obd-->生成还款图 <span data-page-node-id="u0JsZYAmAABTIV7o9MzNI6" class="hint"><!--pnid:BHZdR635eWEgYK1h30blhL-->选择客户，生成 Outstanding Balance 图发给该客户</span></h2>
+      <div data-page-node-id="Dt1Kf6tmc0IrCmiJRuWqF9" class="ctrl">
+        <select data-page-node-id="VIIGMAx1hI6Uh6ieybk6AY" id="osd-cust" style="min-width:220px"><option data-page-node-id="1eomkPDBgbUTZip1QWlqtw" value><!--pnid:pwZg9xJLX9rp0wNxOalK7w-->选择客户</option></select>
+        <button data-page-node-id="X49lGcO8uLe6Jbz8Mtqoav" class="btn" id="btn-osd" type="button"><!--pnid:YsSuipAILnAW3EikQrxe0q-->生成还款图</button>
+        <button data-page-node-id="ryDD1EtF1ld4jT2Soxktz7" class="btn gh" id="btn-dl-osd" type="button" style="display:none"><!--pnid:yDNbdbrIfPtC6wPjNFxKc6-->下载 PNG</button>
+      </div>
+      <div data-page-node-id="zEtQKLBNWWge5xK3A00ClD" class="note" id="osd-note" style="display:none"></div>
+      <div data-page-node-id="LJRWJgLQ8VzcPCNlbdH7ed" class="osd-preview" id="osd-preview" style="display:none; background:#fff; border:1px solid #E3E8EE; border-radius:10px; overflow:auto; padding:12px"></div>
+    </div>
+
+    <div data-page-node-id="9tDTsKpsVQUQrD7FToPiWW" class="card" id="osd-email-card">
+      <h2 data-page-node-id="xyo7QjrBdsHJZ13trmBzW4"><!--pnid:e58KD05w9RbC3NqwHhOXcP-->追款邮件模板 <span data-page-node-id="r6sKsJgZIswKsO8vD3G5Rr" class="hint"><!--pnid:j0AL7AQy0jURGK8gApaaPm-->发给欠款客户，可编辑后一键复制</span></h2>
+      <div data-page-node-id="HkUY4VyrMjszW2UmVC03tq" class="email-box">
+        <div data-page-node-id="nhu9zKruttWm5adww0LotW">
+          <label data-page-node-id="R7lZwLhyia5jDAHbLWtZXf" for="osd-tpl-subject"><!--pnid:HwtWiPBhvNnzEt0q3W1tCn-->邮件主题（Subject）</label>
+          <input data-page-node-id="Zv3GAArO3cAo2hODflWtOs" id="osd-tpl-subject" placeholder="邮件主题" type="text">
+        </div>
+        <div data-page-node-id="3qT8Qo6clm8eXP2lh7vzf4">
+          <label data-page-node-id="QbG5BXbb25mWXW2UhTLLE6" for="osd-tpl-body"><!--pnid:CkVmVG3zRhqO8TfOkj2ZGh-->邮件正文（Body）— 可直接编辑，[附图] 表示回款图 PNG 附件位置</label>
+          <textarea data-page-node-id="U6iBfQw4FPSKJ18sXVHdgS" id="osd-tpl-body" placeholder="邮件正文"></textarea>
+        </div>
+        <div data-page-node-id="Y37hqxjr6CJX1fpletgyon" class="email-actions">
+          <button data-page-node-id="RpE7atgDNUplCOt2yPgD1e" class="btn" id="btn-copy-osd-email" type="button"><!--pnid:rdYdIOi2n01flnODu1NHrc-->复制邮件</button>
+          <button data-page-node-id="BleOoLNNIJi0NF38ucARGG" class="btn gh" id="btn-save-osd-email" type="button"><!--pnid:eTTfQsT4HaQ4zx1LqM6vPE-->保存模板</button>
+          <span data-page-node-id="zRenuFEImACeJq8U2qiTv7" class="msg" id="osd-email-msg"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--pnid:cuC0TW1LOA5iCJ4CPUMKm6--><!-- 库存 -->
+  <div data-page-node-id="JhNgAYImmxIrVPMdrVLi1B" class="panel" id="p-inv">
+    <div data-page-node-id="k1sujIJdZmCaDleEDc1TL1" class="card">
+      <h2 data-page-node-id="EOG4tBcqsbq6i8GFE9SIIS"><!--pnid:WQQOK9Xvo9IP7y3MlOPYku-->可售库存 <span data-page-node-id="e8AI6ivue9HJjTJJd2JVsz" class="hint"><!--pnid:xbEIaOUnhwQMXf2tUH7uFa-->按型号 × 状态拆分 · 报价口径只取订单外</span><button data-page-node-id="cNOQu4gI3AeCFC2AOQSzpH" class="btn primary" id="btn-quote" type="button" style="float:right"><!--pnid:ql7y1Y2Pe1wmYnqoYXvtd6-->生成报价图</button></h2>
+      <div data-page-node-id="xS28Lq58t0MrgPDAI38M0f" class="ctrl">
+        <input data-page-node-id="1Hjmsj9KT1gbh3pQgNUNpX" id="if-kw" placeholder="搜发货编号 / 型号 / SKU / 状态" type="text" style="min-width:200px">
+        
+      </div>
+      <div data-page-node-id="9WHNpV2a5KgwLYvyLSTs9j" class="tbl-scroll">
+        <table data-page-node-id="t1TiySWo69jux4oM0wfBKr">
+          <thead data-page-node-id="3iZMZs6ajj5izEwUeM8Ybu"><tr data-page-node-id="4Og17IbWyVDTsoGUHFBEB7"><th data-page-node-id="AnymIkDEtHDdEiezuQKV9D"><!--pnid:W4Icv1AhuGV3CHjy4EUNJ2-->发货编号</th><th data-page-node-id="91jaQliEFJFDv84aUIriok"><!--pnid:WuYsUkAaBLg46Fl4Rc35Oz-->产品型号</th><th data-page-node-id="r7FNazUpGK3Tb0syYnMJ9a"><!--pnid:Dpq1H74NKYbUbUMIt8EGQx-->SKU</th><th data-page-node-id="PPNbhqG92WdTYmpt1wrnbz"><!--pnid:H2D0eu1t4wZoknSD9rZ1U6-->状态</th><th data-page-node-id="OLztiMbgPMxQzADFDuON9l"><!--pnid:9e9esC2FfkBoHGhyPSSRhp-->数量</th><th data-page-node-id="5LBqfnJNAvJ1AlDJaYfm5O"><!--pnid:oZRB9YwGQcZ5hwIKlsyAmW-->更新</th><th data-page-node-id="O8x7Wymo9OdgRm9Vh4xxNF"><!--pnid:qeXWkeIhRPFYRt2oMZNyuh-->数据来源</th></tr></thead>
+          <tbody data-page-node-id="wypjS5wu93aL2lEmIdxq43" id="tb-inv"><tr data-page-node-id="VO6W0fkAGRPAmpbeNAdMZM"><td data-page-node-id="ZYsQ2NEf5ELnYMojWwVLSY" class="empty" colspan="7"><!--pnid:QiDtkpiZppwbiUy4VsZnz7-->加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div data-page-node-id="JHVZWPFJ1WSLZmEG5hAsxS" class="card" id="quote-card" style="display:none">
+      <h2 data-page-node-id="08VReIDf6Qyck7HyRL8VhT"><!--pnid:hp3sXqkqhMx7O5bkLtkS8y-->报价图预览 <span data-page-node-id="m01r8qpuz982Ti8FaBRukM" class="hint"><!--pnid:xKjfjl3TEKf759VxKImavh-->点击「下载 PNG」保存后发给客户</span>
+        <button data-page-node-id="wnxJRayPVK56chGHffbLMA" class="btn" id="btn-dl-quote" type="button" style="float:right"><!--pnid:z7daUb1ROaL0PePUbLPINl-->下载 PNG</button>
+      </h2>
+      <div data-page-node-id="PneP2TaqLQAmvWa8BxxprW" class="note" id="quote-note"></div>
+      <div data-page-node-id="Wnr4wLPdy4vII055OOMI3E" id="quote-preview" style="background:#fff; border:1px solid #E3E8EE; border-radius:10px; overflow:auto; padding:12px"></div>
+    </div>
+
+    <div data-page-node-id="ezllbxXHPntBT0ffASJksr" class="card" id="email-card">
+      <h2 data-page-node-id="NBXDmCaiqoU6SPPbicGlCf"><!--pnid:sCD9Chc0Sov5hB8AUXy6v0-->库存同步邮件模板 <span data-page-node-id="ddPX7Y6Od8zBXaBnTadp5l" class="hint"><!--pnid:a4yeRuESXmHCJv5IOOn2QP-->发给所有客户，可编辑后一键复制</span></h2>
+      <div data-page-node-id="ZikGfyIhZN5WlSeMKPvXwf" class="email-box">
+        <div data-page-node-id="tchttmkYBDaCwzLBXvfYAU">
+          <label data-page-node-id="vA8yGTCTaW5Ggmm1o8yYHd" for="tpl-subject"><!--pnid:QhJA9o8RvS6PRm5dJXIdIu-->邮件主题（Subject）</label>
+          <input data-page-node-id="IUbqYSuZge0N3HYF9zhSb8" id="tpl-subject" placeholder="邮件主题" type="text">
+        </div>
+        <div data-page-node-id="CHdOU7jZ18d8rB6xT94tib">
+          <label data-page-node-id="XmlyOirkrgBK2SYeB1uzM8" for="tpl-body"><!--pnid:5X9r6Sky369hHSGyXJe46x-->邮件正文（Body）— 可直接编辑，[附图] 表示报价图 PNG 附件位置</label>
+          <textarea data-page-node-id="XkJ9pCaLecV6hrhombq3SZ" id="tpl-body" placeholder="邮件正文"></textarea>
+        </div>
+        <div data-page-node-id="woTcR7h9GcOUmbEywWczZb" class="email-actions">
+          <button data-page-node-id="4cTAKhNOWg3T1ScpSv5Pda" class="btn" id="btn-copy-email" type="button"><!--pnid:1b94UxQprV2Z6Dt2hJqMcW-->复制邮件</button>
+          <button data-page-node-id="7ekh2tL4fEvYtNjc3BFUID" class="btn gh" id="btn-save-email" type="button"><!--pnid:s7sOtefshOHyAfMicklag0-->保存模板</button>
+          <span data-page-node-id="ip37HxtrtK681egrBNCliD" class="msg" id="email-msg"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--pnid:5sTzV2JlO99qOtRPT98QdR--><!-- 报价 -->
+  <div data-page-node-id="hODW0FL0QopMvqANCfdk2q" class="panel" id="p-prc">
+    <div data-page-node-id="mHxKAtD2KkkqNavasWNUri" class="card">
+      <h2 data-page-node-id="GBA6IHdyLMxGBdXfhZSQ3k"><!--pnid:w9dPdMzLr7NbNYO3ZXG27u-->分客户报价查询</h2>
+      <div data-page-node-id="ha5aWVkkb71LD5ZaMwRU7m" class="quote-box" id="q-box"><!--pnid:hiyGNkY4P4v06zqebYpv6W-->选择客户与产品型号，查看该客户的专属报价</div>
+      <div data-page-node-id="rQ2Tu5Usb6CIgGFhLDxLLA" class="ctrl">
+        <select data-page-node-id="0ElreF0uO3BWXgKAf8BEeW" id="q-cust"><option data-page-node-id="B68c9R7TNYsNN20wZiTi1t" value><!--pnid:cgOgNzWdALPpkAk83ssepX-->选择客户</option></select>
+        <input data-page-node-id="E2ribKpxhwufx7GH0L00I5" id="q-kw" placeholder="搜产品型号" type="text" style="min-width:200px">
+        <select data-page-node-id="jQOihVbC1Yscos3fbjGQNH" id="q-mode">
+          <option data-page-node-id="7F07Uos9X7bNA5KmZOyFTG" value="cust"><!--pnid:kzxghF4mXgmzKf4J6OyGMK-->仅看该客户专属价</option>
+          <option data-page-node-id="jT4r2Vy4XhHN9UQtGAcqYm" value="all"><!--pnid:QAsNOYWgdtiyzllhHB6sOD-->全部客户对比</option>
+        </select>
+      </div>
+      <div data-page-node-id="CrqKoni1XXToqjFylGpsgN" class="tbl-scroll">
+        <table data-page-node-id="0fe7IP5Ri96L8umENsaOHq">
+          <thead data-page-node-id="InViObx2QzyA8og9wUSuzV"><tr data-page-node-id="F5DFBq7zT6TgqDonsbssO7"><th data-page-node-id="yY5lmnVGTznXGYcdGceigM"><!--pnid:Qsj45mnNG3tIAshl4QwCCt-->产品型号</th><th data-page-node-id="IrQWnOY2eWU2gsbA1LkBr2"><!--pnid:1dApyLEZv7A6aELiDifHt5-->客户</th><th data-page-node-id="MJ74uaEM3fPPVtTNuJuWK3"><!--pnid:atbP9kRvV4qrhVZA7ox7MU-->客户单价</th><th data-page-node-id="OcvYiZ2NkL0PrkNgHEiA3O"><!--pnid:jf7ecg2wcXcj7xtMZ6w71g-->标准价</th><th data-page-node-id="9rgjyk9L3AleBq7r4FTM8F"><!--pnid:dy9WAq7eFTBhy0mKueXfsU-->折扣率</th><th data-page-node-id="Yvv3v4daoAkWvqRiBv9Wwj"><!--pnid:9Rnk37tldkprQwUnpzYJ5y-->最近成交日</th></tr></thead>
+          <tbody data-page-node-id="XyWCV40oOjNWNv70LAdeWu" id="tb-prc"><tr data-page-node-id="x9EPihwec56AiFw3l64YpL"><td data-page-node-id="Oh1wLKOz2hkSMm0Rv043QT" class="empty" colspan="6"><!--pnid:mTydLBUVpzomlP27jGjBIk-->加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div data-page-node-id="eJjrhBcKirggOBrXhuBjXT" class="note" style="margin-top:12px"><!--pnid:vIiIaRoNt3N0fYNTuPb3Dm-->标准价 = 官方《Drones报价表总表》统一报价 + 你手工补全的价格（2026-10-28 校准）；客户单价 = 该客户最近一笔成交单价（整包价已折算为单件）。少数型号官方未定价，标准价留空、折扣率显示「—」。给某个客户单独定价时，在下方「设置客户报价」录一条即可覆盖统一价。</div>
+    </div>
+  </div>
+
+  <!--pnid:Q8DE4x8rcxpoCmiXgM7rqu--><!-- 历史成交价：读「客户历史成交价」表，型号不合并、页面只读 -->
+  <div data-page-node-id="2Iqhpyjo0njcKf50bffvu5" class="panel" id="p-hist">
+    <div data-page-node-id="qmnPwBGoco7wABrL84mB0y" class="card">
+      <h2 data-page-node-id="GoBlY6SIdJYR3uqYi4hG81"><!--pnid:XkM0lT2Ox0lt0Wtv5NjuSr-->客户历史成交价查询 <span data-page-node-id="Efv3tTy7gA9e8paFXnzH9q" class="hint"><!--pnid:4fac0FqwHbcQhPL19SlOOH-->型号不合并 · 最低价 = 当前筛选结果的最小值</span></h2>
+      <div data-page-node-id="lGM3chS9buuWSEykqC6IKd" class="ctrl">
+        <select data-page-node-id="mEKRXzr09Rvi0OTCoaQc4x" id="hi-cust"><option data-page-node-id="9OeBNiBeG9QxDIDQPf5w9U" value><!--pnid:zON13isaaeNjfOFv4pReQN-->全部客户</option></select>
+        <input data-page-node-id="iCDbgL8DFGHJL5KMEFVz4e" id="hi-kw" placeholder="搜产品型号（如 L3 / M4TD / 电池）" type="text" style="min-width:240px">
+        <label data-page-node-id="TDOs7r6hSTCzgpIqFjAgsq" style="display:flex; align-items:center; gap:6px; margin:0; font-size:13px; color:var(--t2)"><input data-page-node-id="4JdOppOr6XaXrdkga1PlGB" checked id="hi-excl" type="checkbox" style="margin:0"><!--pnid:mQU1rDZeGvegoAslRydjQT--> 排除组合套装行</label>
+      </div>
+      <div data-page-node-id="wnJug7vhy23LOkJZqGc29U" class="kpis" data-sp-bindable="database" data-sp-database-id="ajjVseYOLbM5U8o7YAZDIZ" id="hi-cards"></div>
+      <div data-page-node-id="Cx6alJ7iwoRLaupvbLDjyO" class="note" id="hi-box"><!--pnid:s7IrbzBWzHpVLSFs57mNLb-->选客户 + 输关键词，最低价、最高价、最近一次成交会自动算出来。</div>
+      <div data-page-node-id="jfBCSxKl8PkGien3sz3spn" class="tbl-scroll">
+        <table data-page-node-id="KRnrmPy9aZwHc9nDSUPaHg">
+          <thead data-page-node-id="mzftpksL1MVLUVTzmzYj2I"><tr data-page-node-id="ZuP6PgviIG1yjjEQnme7Og"><th data-page-node-id="QrjCqpd0DyFLUjacOiSlXC"><!--pnid:92dIaM1oVl95hwbA47pXjB-->客户</th><th data-page-node-id="ebVbGLqDTcyAAstnFSVf9v"><!--pnid:TbhKMsGrX09cwnHsg8T6yA-->原文型号</th><th data-page-node-id="nlqxlWOYKoJuEJpj1oaVIp"><!--pnid:w2gZMe33GYHHwcrKxddPGP-->日期</th><th data-page-node-id="jQOkCjyi31sHYL38jExxyx"><!--pnid:zs4MyXn6nxemqrX8OERiru-->单价 (USD)</th><th data-page-node-id="W5h2sGzNADIAokl2cCmNAB"><!--pnid:NLvRk1UvZIXptYwRzpy1gU-->数量</th><th data-page-node-id="uPSl9iXtuz7cQyiyFgxt4W"><!--pnid:rj9M3UMoPbTHF2KW6sJDV5-->PO / PI</th><th data-page-node-id="qJh4ium5iPTBvRXYyr9XZj"><!--pnid:5nHvXqSuIDwQCu6Jj41ydt-->官方标准价</th><th data-page-node-id="2CYTC4fW3MohVkgQNC3SzA"><!--pnid:PVORFJYIVPIjU1jlJBMxKH-->备注</th></tr></thead>
+          <tbody data-page-node-id="CM7MOcVmmf7ZnJzoHVXuMx" data-sp-bindable="database" data-sp-database-id="ajjVseYOLbM5U8o7YAZDIZ" id="tb-hist"><tr data-page-node-id="IUWtbysBwobPxuqyrfXYWE"><td data-page-node-id="bkZmjY4O06V9IoEEWIzPXN" class="empty" colspan="8"><!--pnid:IRLHBQvK510kTcj1FIsZMc-->加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div data-page-node-id="j5R5V4NmTxKlqzKM2S7yw2" class="note" style="margin-top:12px"><!--pnid:IFwpSfDa6sfgtyJAImaJXK-->口径：单价 = Excel「销售单价（美元）」，带 *N 的整包价已除以 N 折算成单件；组合套装行（型号含 +）是整套价，默认排除；官方标准价只在精确 / 别名可信匹配时显示。表里只有<b data-page-node-id="Sx0OBjjeAIYUE2BEXQ0Fpo"><!--pnid:GEGVqree8LUbi6hVJpj4tJ-->成交价</b><!--pnid:952657eLoLGdDHWM182YNm-->，没有「报过但没成交」的报价记录。数据源每次订单 Excel 同步后自动刷新。</div>
+    </div>
+  </div>
+
+  <!--pnid:CNS1vqeKFM7DOLgmozkIkk--><!-- 产品基准报价 / 箱规：读「通用报价表」，页面只读 -->
+  <div data-page-node-id="OdQOEmkcVkEntrtkIuHSjM" class="panel" id="p-base">
+    <div data-page-node-id="AD3lNOTGmmQ4VGBId7V9eJ" class="card">
+      <h2 data-page-node-id="36xtWHyNClEDbBQULU8UHw"><!--pnid:pOefd8pLeywE4PSlvUirV5-->产品基准报价与箱规查询 <span data-page-node-id="GfcI6s4EBZbaWAf3UJapW9" class="hint"><!--pnid:f8p1YUnBeD91y2Id29gbHV-->全部产品 · 以腾讯文档《Drones报价表总表》为准</span></h2>
+      <div data-page-node-id="bYvnCIkgF5pmgoBt9vytwO" class="ctrl">
+        <input data-page-node-id="NH8K74BLiMe9Ogc2Am6lao" id="bq-kw" placeholder="搜产品名 / SKU / 型号简称 / 中文俗称（如 L3、电池、背带）" type="text" style="min-width:320px">
+        <select data-page-node-id="SHR9zEVTXNJlkbi0v5IQew" id="bq-cat"><option data-page-node-id="0NHOqGudx2uZTk6PL8DrvP" value><!--pnid:FF76rlOkx1mm6gmO5bBMMN-->全部类别</option><option data-page-node-id="quR3StXlBmvxone0W0mOHH" value="飞机"><!--pnid:Hp4xSmqwX3ZE6SQibCqVZF-->飞机</option><option data-page-node-id="DOkDWjQwg5WyjRNNjqPGgB" value="配件"><!--pnid:DCb3OSGL4aUicndxUGOr8E-->配件</option><option data-page-node-id="EXs1sWZ9PYs2SEhEbZpPm4" value="未分类"><!--pnid:C0FzwKtFbtE3B15AXJTCmP-->未分类</option></select>
+        <label data-page-node-id="QYmP24WwEEvH98VQM7STjQ" style="display:flex; align-items:center; gap:6px; margin:0; font-size:13px; color:var(--t2)"><input data-page-node-id="B2cOjneRnyFQyFgyun3cVZ" id="bq-miss" type="checkbox" style="margin:0"><!--pnid:N9TtKJ4tiSgkruTsmu3VDt--> 只看官方未定价</label>
+      </div>
+      <div data-page-node-id="RiVgNap9B4Q12qXKOggsbG" class="kpis" data-sp-bindable="database" data-sp-database-id="sZIhhk2Ygvup8aizFSxqG6" id="bq-cards"></div>
+      <div data-page-node-id="U3czpDHZFJblKQjbQ2VBOT" class="note" id="bq-box"><!--pnid:lou7uTmqXdMTRhOWIeaatY-->输关键词即可查基准价、每箱数量、SKU / EAN 与产品类别。</div>
+      <div data-page-node-id="NERr6eSmOBWXgFwH8Yupwe" class="tbl-scroll">
+        <table data-page-node-id="X166jEn4Pez6g1c7UdUV2d">
+          <thead data-page-node-id="Bo461voV8RwMtBwA0cus6H"><tr data-page-node-id="iDFNq2DfN0gy599RGzzcfH"><th data-page-node-id="kj7M1ZN1AMqIFHNf9upe0Y"><!--pnid:RwJ0n2XOJMFKqEl4zmcBPC-->产品名</th><th data-page-node-id="xre97kcJCOYr9BBiptOuRa"><!--pnid:8duFri5f9mFlvOjOgWp8Nc-->SKU</th><th data-page-node-id="ZiK20gdm2OfQGek6IDiwQn"><!--pnid:ps9WmJNFWqlHwLHyU9s67E-->EAN</th><th data-page-node-id="t8FpNo6jfJ1I0ZnCleLEXn"><!--pnid:ShknXblaVKM97SLGYPQzeO-->类别</th><th data-page-node-id="h7AQr865iDPrjvPU6MXONn"><!--pnid:0MnHHWIDMBKHiMtYXXgaT8-->基准价 (USD)</th><th data-page-node-id="9Tl2WPq0BvHqroHeo6bA9a"><!--pnid:7cVGp2Y8IUCeppeF81ZvYH-->每箱数量</th><th data-page-node-id="PgTaoqX0V4qR5B0PQj8sDx"><!--pnid:D180OVs45UEbyKu4l0FL64-->数据来源</th><th data-page-node-id="e2ITLDeX8BApbdQS2RwMer"><!--pnid:J8eoVBufAtOfHMpOFvHsPO-->备注</th></tr></thead>
+          <tbody data-page-node-id="c54IVtfT7ue5cGV03ZDiNh" data-sp-bindable="database" data-sp-database-id="sZIhhk2Ygvup8aizFSxqG6" id="tb-base"><tr data-page-node-id="CtKUs9zonG6u8dflvZFMEA"><td data-page-node-id="YZKPwtI9Z27x1DVFttdsJm" class="empty" colspan="8"><!--pnid:8k2mlBCh5JPTAXNtoqMgWo-->加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div data-page-node-id="UrBPM8VKGolKUhy52CnFfo" class="note" style="margin-top:12px"><!--pnid:6pqEvRl7hRwhris1UXdQe8-->口径：基准价 = 腾讯文档 D 列「价格」，每箱数量 = F 列（表内字段名为 MOQ，指每箱件数，不是最小起订量）。<b data-page-node-id="kGBCJ9TSRLsJVS9yw7YEjz"><!--pnid:XzgxFARCl6jAznOdFdB5y4-->E 列「最低售价」属内部参考，按规则不收录、不出现在客户物料</b><!--pnid:gAautinoKvxboULpERttu4-->。腾讯文档未收录的产品单独标注来源并保留 CRM 历史价。官方未定价的条目需补价。刷新方式：出库存报价图时脚本自动回写价格与箱规，或让小勾跑 <code data-page-node-id="IUE5oj7aYpkQxMN2tYH57R" data-pnid-children="v5hteO0gjEAtM8jnqC7Yc1">quote-sync</code><!--pnid:nZC3G9lgXvwKcocx2ApXm8--> 全量同步。</div>
+    </div>
+  </div>
+
+  <!--pnid:2P0NjpKBWHNfYE3t4mWxqL--><!-- 未履约订单：读「未履约订单」表，页面只读 -->
+  <div data-page-node-id="WQRSzleTPCEEYsmAnNWAtx" class="panel" id="p-unf">
+    <div data-page-node-id="GJCW6mnhbzEM4tSGlNWGNy" class="card">
+      <h2 data-page-node-id="cLq1rd5iWp2veMGH6xst76"><!--pnid:GWOqsZku4K3yWfGZm02e5S-->未履约订单查询 <span data-page-node-id="Wfc0PIgvtSO1gziILafMsO" class="hint"><!--pnid:vySWYwXvjB0WiL7kNPvy20-->订单欠数 &gt; 0 · 状态取自倒数第三页「订单欠数及美仓库存明细」</span></h2>
+      <div data-page-node-id="8IAggjqOTjFrdlonOD7L1n" class="ctrl">
+        <select data-page-node-id="UwuX9DDaE6OItBxqJSnEoI" id="unf-cust"><option data-page-node-id="e5DQzK5kBDZVf9dUuBYMjW" value><!--pnid:6IwYUjxm3LM05Km5bgQwrC-->全部客户</option></select>
+        <input data-page-node-id="pkVBcpyLWyJORkRuUk6NEe" id="unf-kw" placeholder="搜 PO / PI / 产品 / 状态（如 型号 / PO / PI）" type="text" style="min-width:300px">
+        <label data-page-node-id="z07JrKlsCPyMeFWww7TCFM" style="display:flex; align-items:center; gap:6px; margin:0; font-size:13px; color:var(--t2)"><input data-page-node-id="FGsHXnZ7lWGLUA2oH7Y4K0" id="unf-miss" type="checkbox" style="margin:0"><!--pnid:bsbXAtcCfAgA0vVRuU6lD7--> 只看「倒数第三页未列」</label>
+        <button data-page-node-id="EEhdik72GdpoqgpkfylKir" class="btn gh" id="unf-reset" type="button"><!--pnid:hdykxqJcPj0tdAYoEZ1avi-->重置</button>
+      </div>
+      <div data-page-node-id="PNHI5JKCC6Qije7ja25rDB" class="kpis" data-sp-bindable="database" data-sp-database-id="PGo4Y4n2WiFGh1UEpXgZbl" id="unf-cards"></div>
+      <div data-page-node-id="R8VtDulsajccxzFhYMVsvW" class="note" id="unf-box"><!--pnid:eM719mas6X9IEOv6XIcGsB-->选客户 + 输关键词即可查未履约订单；状态里的缺口 / 剩余 / 采购未交是<b data-page-node-id="26F2oOsTQ0P6shGWEGcVfK"><!--pnid:zUVBBYhkqUFdTAtnArCYlI-->产品级汇总</b><!--pnid:rf5I2mMLmZR6jlI6ktekB6-->，不是单笔订独立占。</div>
+      <div data-page-node-id="oOvu2FPWfhjHdJYyC45O7R" class="tbl-scroll">
+        <table data-page-node-id="nHwbKp93eeU21qZG7FBJBd">
+          <thead data-page-node-id="NWYkhyAmpSEWj01xoKQ3t7"><tr data-page-node-id="ECcAunBz7pebHFUn7Hs2Hh"><th data-page-node-id="9JTon29CwZj43JCpJAszsd"><!--pnid:BPYdAf5FZIxcMuMSFJ6V0i-->客户</th><th data-page-node-id="LddimgGFP5UvJwYVuMSdB1"><!--pnid:ci9LUsgyKOO2CFLdDGXI06-->PO</th><th data-page-node-id="Co7dWtEjLyWYx45H0D649s"><!--pnid:oxV7844NLX7b3KcMHiRPcI-->Invoice (PI)</th><th data-page-node-id="nLHiGvzxLmcePfD3Yj2dLE"><!--pnid:R3asJCr1cLTe5hyTKwYvBZ-->产品名称</th><th data-page-node-id="uTV2Q4GKeSSLjr6LBsxwJ1"><!--pnid:VMsTeGPKomO62l4XRPq1l1-->未履约数量（件）</th><th data-page-node-id="0q6Ry4Xl2vOymp93fl9EC6"><!--pnid:kZkbhZA5dJ4auQKXeoelKq-->标注</th><th data-page-node-id="COa4FcDI4SlpaZjZyWM4KC"><!--pnid:v0QSWUppXDzbF3g42Fvlm2-->未履约状态</th></tr></thead>
+          <tbody data-page-node-id="ySNAEdfQkJEcpHioffTAD6" data-sp-bindable="database" data-sp-database-id="PGo4Y4n2WiFGh1UEpXgZbl" id="tb-unf"><tr data-page-node-id="4iNqhla6I2iIHVxmq3mfp7"><td data-page-node-id="Ot0Mycr4kk33RnD5PS5gTt" class="empty" colspan="7"><!--pnid:HwOFxmmTfBFhfhDTgLu2uM-->加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div data-page-node-id="TQWcS5J1eC7hHjhzc6kLxh" class="note" style="margin-top:12px"><!--pnid:JXjVdYzdbBRft5OxAvEtKV-->口径：主清单 = 各客户 sheet「订单欠数 &gt; 0」，数量已是<b data-page-node-id="T8CWnt9ppJA4j8D51H2U8e"><!--pnid:X7V9RYRVFzhOJUVDkPZnoU-->件数</b><!--pnid:Iu9KkOLoYKqESJEkSaOYma-->；状态 = 倒数第三页右半（库存状态 / 发货后美仓剩余或缺口 / 大疆系统已采购未交 / 另一边采购未交 / 备注）。倒数第三页没列的老单标注「未列」，状态待确认，不臆造。每次订单 Excel 同步后自动刷新本表。</div>
+    </div>
+  </div>
+
+    <!--pnid:gpfh94LBz1c7Hp5qbDBaXt--><!-- 联系人 -->
+  <div data-page-node-id="ld1iPKrNKVPID7eYNmfsXO" class="panel" id="p-ctc">
+    <div data-page-node-id="yGY8KhRFmzWclh5eNtk1r3" class="card">
+      <h2 data-page-node-id="RFOnEWAXPoYyh9p5qHjQNs"><!--pnid:S1HQfRnoqKQTe1Jj6YPwlJ-->客户档案 <span data-page-node-id="NuD1NX4RBsSPcmSfqMuQLa" class="hint"><!--pnid:vFMUG5S6jr0MqpamrMlxB0-->选中客户即可看到公司信息与主联系人</span></h2>
+      <div data-page-node-id="lqDZi1FG2ia9F8S96SKYx4" class="ctrl">
+        <select data-page-node-id="Pw5YGkVqOQ0yAzOGxw3CJR" id="ct-cust"><option data-page-node-id="4WxOea8R1Yo2SCUoUXrctC" value><!--pnid:RI6gtG31Yvicq3lm6yhW14-->选择客户</option></select>
+      </div>
+      <div data-page-node-id="d1mtI4OE5zZ3lSUXWxja1f" class="quote-box" id="ct-profile"><!--pnid:Z9x6KCpCKIEPKiXWc5fdOK-->选择客户查看档案</div>
+    </div>
+    <div data-page-node-id="AKkkwCdNH2CeP6i8EQPH7J" class="card">
+      <h2 data-page-node-id="2OqgM4aARBobSmC3IrhLi4"><!--pnid:k6wKAOhLLwK11uS95KkRRt-->联系人清单 <span data-page-node-id="ppYyZLnIovhmrcDjKVI1Ll" class="hint"><!--pnid:6E2V6p52dmlqln2qlGpddT-->共 <span data-page-node-id="9suNmlVl5k0G10vOIVwlxU" id="ct-cnt"><!--pnid:kcf3jsY3GheULUrniznrQA-->0</span><!--pnid:Wvo0wejciuKLlEcypDtC2g--> 位</span></h2>
+      <div data-page-node-id="eXBVTM1iVRnedyivYftA3j" class="ctrl">
+        <select data-page-node-id="bTZ4CH0bEqA9o1dymd3U9V" id="ct-fcust"><option data-page-node-id="ZE98Y8iZYAhafdxlDvUX6H" value><!--pnid:wC22sd0INAx8798Rs6msLw-->全部客户</option></select>
+        <input data-page-node-id="ptL9HhDgvi5Wf5hVbT9R2c" id="ct-kw" placeholder="搜姓名 / 职位 / 邮箱" type="text" style="min-width:200px">
+      </div>
+      <div data-page-node-id="Ay1Clp9kgYm2IAnQ1qBKK7" class="tbl-scroll">
+        <table data-page-node-id="vCHew0TLhJEr9c84pVis0h">
+          <thead data-page-node-id="jfbvCXCyUlFMzr2ib2izDQ"><tr data-page-node-id="42DBnl5tbXeojYd8rlGpHB"><th data-page-node-id="Fqc5CAuTtLjWbqhfdqYMlN"><!--pnid:kr7K3X1069axYWG2OJ1QDI-->客户</th><th data-page-node-id="woiUwbpSkKvJa4UQnyp2Zc"><!--pnid:oyy9sc9hLzT3qZesWdTqJy-->姓名</th><th data-page-node-id="W1gBILWKtLzq0jz6IaYxKs"><!--pnid:lu7qDJMiSN8jt9DKDsvpFm-->职位</th><th data-page-node-id="d6SZTYLAqAkGzZw4BNvCGK"><!--pnid:USVPWWbFZue6pyE8diLqWw-->邮箱</th><th data-page-node-id="j52nlFXO1xOMMwUAC4L3Lc"><!--pnid:cKtJgiO7pTkG9mv9uBzn5y-->电话</th><th data-page-node-id="pq8xOfT3q84GzY9O5sWYB6"><!--pnid:231VYdEiKOizSyl5L10rfr-->主联系人</th><th data-page-node-id="qkySPE3w9B18n1m1X9Q6cY"><!--pnid:Khm7TJLxwkz4xoKP2tpAQk-->来源</th><th data-page-node-id="Xa33FszjpALrgtmIZxXogy"><!--pnid:dWZXkECvl9YQkQhzXI8gNW-->备注</th></tr></thead>
+          <tbody data-page-node-id="1urb8ZP8muEfNFvI0rdChp" id="tb-ctc"><tr data-page-node-id="1YLlFpyvHSToW7QUb00xO4"><td data-page-node-id="1v9GhOBv0WswIAEqzeD1eV" class="empty" colspan="8"><!--pnid:twpTs1CdlW9BieIGrrvjfD-->加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div data-page-node-id="7xgoOfPlm6zXUC4u37IHsC" class="note" style="margin-top:12px"><!--pnid:3bjUMZH4RcpKd5RnhIHMEj-->来源为「邮件签名 / 邮件往来」的联系人来自历史邮件往来，尚未在正式通讯录确认。要新增或修改联系人，请到「录入 / 跟进」页。</div>
+    </div>
+  </div>
+
+  <div data-page-node-id="kYqufLof7ylMGfMbkjoNUU" class="panel" id="p-sync">
+    <div data-page-node-id="zum9JEYga8xPSn3hVDeT9u" class="card">
+      <h2 data-page-node-id="gytf7di0GcwYCswvapDZ8T"><!--pnid:fb3puL5SsXyo3yi9VPnOXS-->最近一次同步 <span data-page-node-id="f5L5LvPkB3IbjZOFFSQThz" class="cnt" id="sync-when"></span></h2>
+      <div data-page-node-id="YjW4TnsOaoCJHlFtQREfkO" class="empty" id="sync-status"><!--pnid:QO0doXWxtTLFz3FBfvFVfO-->加载中…</div>
+    </div>
+    <div data-page-node-id="46JcKH9Z0F5WCcVbhYbGYT" class="card">
+      <h2 data-page-node-id="mJUuo2AM095HxeRt9pZ6H4"><!--pnid:lToX8H94rxKzC2aE1bp30s-->今天怎么同步</h2>
+      <ol data-page-node-id="V7lVm0X4kgD0RsZPhYQM35" class="steps">
+        <li data-page-node-id="MCpfCT494BeArrFXaj2D3d"><!--pnid:GyGd7KUsjE6aUQSR3SKX6J-->把后端同事今天发的报表（Excel）发给我 —— 直接拖进对话框即可。</li>
+        <li data-page-node-id="hAp1BICiThvKLGLppBriuw"><!--pnid:RwDCohw2mrH0yjllZXYrGy-->我会先跑一遍试算，把「新增 / 变化 / 库存差异」列给你看，不会直接改数据。</li>
+        <li data-page-node-id="mggq3XsJW6Z80X8KK7lbUn"><!--pnid:Fbqssqive8AF1lsZD1saiC-->你确认没问题，我再写入，同步结果自动记到下面的历史里。</li>
+      </ol>
+      <div data-page-node-id="yU4965TDoFoDpTbZWzxxNJ" style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap">
+        <button data-page-node-id="BgZyZYodNHwxlaX1uE7Kzr" class="btn primary" id="btn-copy-cmd" type="button"><!--pnid:Nqk4ud5s8UUOqmo01N89iC-->复制同步指令</button>
+        <span data-page-node-id="jUyLYIxfqZGy2gNu0cDdo0" class="note" id="copy-tip" style="align-self:center"></span>
+      </div>
+      <div data-page-node-id="zv8r4nGRIwlTQ3RYqttQQK" class="note" style="margin-top:10px"><!--pnid:xeWfWhWapHTDBBk4M8Pr9p-->提示：如果你把报表固定放在同一个文件夹，可以让我设成每天定时自动跑，连复制都不用。</div>
+    </div>
+    <div data-page-node-id="UtgqyqskDUJNCiKffbPcDc" class="card">
+      <h2 data-page-node-id="OT3Y0DsB55YX880l5fNReB"><!--pnid:0anRWn7u5ck47HkFJ1QmYR-->同步历史 <span data-page-node-id="BUAGnJgliZKMQjfMMfhCe3" class="cnt" id="sync-cnt"></span></h2>
+      <div data-page-node-id="1Dyz5aKlgaIb3vieSxl1rC" class="tw"><table data-page-node-id="OAhHkYRfCjKD1iWzdLJLWb">
+        <thead data-page-node-id="DFYylwMctqCtbpovsKzStf"><tr data-page-node-id="ykni5sMNecxPWxKb1acRGW"><th data-page-node-id="CjoPskBBPDWcJDVZKm3kmH"><!--pnid:n2LM4NAGGU7l9ySYtPPv3O-->同步日期</th><th data-page-node-id="LxzgNVVd8XtZCKM4lmpBEx"><!--pnid:OmNl67BKcpySr8YIjhu1lG-->源文件</th><th data-page-node-id="YpYpuKUxxtPkmoHondaYoL"><!--pnid:kFLAunZBaRs5ahlq0SLBzB-->订单</th><th data-page-node-id="fqIDmZFBc7jb3KDsCXOOJb"><!--pnid:8YvTMOBEVnBuakQ53zsQPT-->回款</th><th data-page-node-id="T5Duor62sndDit1YgUsIsb"><!--pnid:rnF9BnpZSYQBa3AZGYlzJl-->库存</th><th data-page-node-id="jx6Z8q9bJyPkC3b1UMeK9x"><!--pnid:tOSJDwRTTCenF3MPWQZQPg-->报价</th><th data-page-node-id="OPsyy31LfioRTbbQSi13Pg"><!--pnid:qUXGwFZqYP4mIL9LDBS5V2-->方式</th><th data-page-node-id="nfzyJLU5lAxXK2CDzBBP21"><!--pnid:GRABAnq70phOR1XeCB1HC4-->差异摘要</th></tr></thead>
+        <tbody data-page-node-id="dxiGpaiZmfLzhER6633sNF" id="tb-sync"><tr data-page-node-id="ALv2zFbAUbqbvNCPimY9fj"><td data-page-node-id="UXH8n5QVulgUTydR178hbv" class="empty" colspan="8"><!--pnid:iFpICeZ4fCwj5PNmHA1B52-->加载中…</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!--pnid:LAXXtWn2UwRLl6ugKARbWV--><!-- 录入 -->
+  <div data-page-node-id="5BViCzz30Om8ycvqawJA0D" class="panel" id="p-add">
+    <div data-page-node-id="M1HI9Q8fHyeC2zosEDYDWU" class="card">
+      <h2 data-page-node-id="cSySz3ETN7NwNhLrgtgM5t"><!--pnid:hpeNKM8yhTh1blAY3U1toe-->新增联系人</h2>
+      <form data-page-node-id="yXLSMddpduja3VTXFcQ9Di" id="f-ctc">
+        <div data-page-node-id="m2DenY0zaYVPnXQG3zEJ19" class="form-grid">
+          <div data-page-node-id="46MAR9fdMFMWaZ66oi9Y82" class="fld"><label data-page-node-id="Aihs8hIhtkPNDj9fNlgmi0"><!--pnid:7mPXD3IJcBs7ovhH1SggJD-->客户</label><select data-page-node-id="RSvSF5dV7bfn8wFstxzljx" data-cache="1" name="cust"></select></div>
+          <div data-page-node-id="GluJ3wQv7wzlMuVW10N7Pm" class="fld"><label data-page-node-id="fQzW5jIbqXU4oDJBZkTagl"><!--pnid:fhFnN43ClljH9G2e2PQGSN-->姓名 *</label><input data-page-node-id="TRD0rpZOpbVNIB8MouR38I" data-cache="1" name="name" type="text"></div>
+          <div data-page-node-id="UCFyhl19iRdiiGKsfkDrkQ" class="fld"><label data-page-node-id="6cKgXNHmMlnF9zj2PdOV8X"><!--pnid:XjPBZyYjm9DpRGnHusB9ay-->职位</label><input data-page-node-id="uRcaY8TLx5UKQB94zlRtne" data-cache="1" name="title" type="text"></div>
+          <div data-page-node-id="AYu10lTYW3NXxbgT44vL5w" class="fld"><label data-page-node-id="rp3a5oWAqm8T6gRkEO5uRv"><!--pnid:pVeLKtOyGN7WFIKwQf5aEP-->邮箱</label><input data-page-node-id="djkGaCZ47Zztw84MRywOWV" data-cache="1" name="mail" type="text"></div>
+          <div data-page-node-id="78sB6FlZgQNlxvk3R7qtLa" class="fld"><label data-page-node-id="oEqErdXskHvITfTqwxJl6o"><!--pnid:PqerHhyflUUpmYaqdJYhsi-->电话</label><input data-page-node-id="6rBySXmbTWg9l8mTF75kur" data-cache="1" name="tel" type="text"></div>
+          <div data-page-node-id="w7CA1uoeOVkZanpDR8Lqoe" class="fld"><label data-page-node-id="uJcdm9KoIUHqiBfwE8Pdpp"><!--pnid:Rghe7tvnisrYWd0CuiNql9-->是否主联系人</label><select data-page-node-id="ccAc1i0l3LKj9gVqlEVZtD" data-cache="1" name="main"></select></div>
+          <div data-page-node-id="3eHpM10mW1lq7kwJpzJkyQ" class="fld"><label data-page-node-id="V0QnxtA0kzLr9Yl375DKLS"><!--pnid:oMRcXfHKqNUEpkYmVtxcyV-->来源</label><select data-page-node-id="xDlGKMcSJZzOC3ri6WAtgU" data-cache="1" name="src"></select></div>
+          <div data-page-node-id="DjQ38VslINDnyqQnkoU79z" class="fld"><label data-page-node-id="MHNdoF1mR5evCAugqVjVRT"><!--pnid:Pki5GBeV2GD8SnZq9uIhia-->备注</label><input data-page-node-id="WMN1BekiGpv5GDUXN7iVrE" data-cache="1" name="note" type="text"></div>
+        </div>
+        <button data-page-node-id="S9eCYa8ttay1YgM19uYvJO" class="btn" type="submit"><!--pnid:ZvayLE8u3Fd47V5JHIJxcf-->保存联系人</button>
+        <div data-page-node-id="llhf6blgdr0FONWPCZSTUw" class="msg" id="m-ctc"></div>
+      </form>
+      <div data-page-node-id="NR1duZSRayxFHpl84RXHoF" class="note" style="margin-top:12px"><!--pnid:3RiDo9tkn2YUb7BIEt6UEl-->一家客户可以有多位联系人（采购 / 财务 / 物流）。主联系人会同步显示在客户档案卡上。</div>
+    </div>
+
+    <div data-page-node-id="m82UeoSBDndW0nRDw5dcTa" class="card">
+      <h2 data-page-node-id="eA7W0xg4qQTpe2UzUppYq7"><!--pnid:qbFGCOoPi0C9CYsQGEKAKA-->新增订单</h2>
+      <form data-page-node-id="HYG2B1n4I5gDLAiUDePVFx" id="f-order">
+        <div data-page-node-id="959xMNl1244CQDxKBl013d" class="form-grid">
+          <div data-page-node-id="TpVkvgkEf9FRiIWnaChOPi" class="fld"><label data-page-node-id="OZy5p0Rn3qaTKCswGt7buC"><!--pnid:7YksXq2WeeoeusalMRJO3C-->PO</label><input data-page-node-id="BT4EuoyLKaxrzUJUgsGnvB" data-cache="1" name="po" type="text"></div>
+          <div data-page-node-id="m5AnviRrsJHSd5gRfWy7qS" class="fld"><label data-page-node-id="51LxZXwlqNla03wMtLRXvy"><!--pnid:IKJp5FWrCdUyQPeRG4rXsi-->PI编号</label><input data-page-node-id="L8LxwqvE4g6I6h5pgOVWr4" data-cache="1" name="pi" type="text"></div>
+          <div data-page-node-id="SQnjgdmXgxfACsB36uaL5u" class="fld"><label data-page-node-id="paepkEb5n66mtiU1vjMbEG"><!--pnid:bC3BLngE5zEvSNZfHmms18-->客户</label><select data-page-node-id="vb4J3aoEhAjujANp3dBkbn" data-cache="1" name="cust"></select></div>
+          <div data-page-node-id="3jAdOSYaZmIDIGm7hwqL1h" class="fld"><label data-page-node-id="15auLPNjiDL168r1iv1JAV"><!--pnid:2KpZ3tzNzhkkuheBtfNtDd-->产品型号</label><input data-page-node-id="wMGzOukurfhSAne8xFNmmy" data-cache="1" name="model" type="text"></div>
+          <div data-page-node-id="qoB4YXctHEUqNRKmD4T6M6" class="fld"><label data-page-node-id="A9QsqzVXvFvHXgpnKtHd3Z"><!--pnid:LPpBRMZJkPdhlznxs7VYey-->订单数量</label><input data-page-node-id="8yTR9AmsH7bTicto6Ms5fq" data-cache="1" name="qty" type="number"></div>
+          <div data-page-node-id="pHO3m4JNFGBJNXJJXVYHZ1" class="fld"><label data-page-node-id="K7cAJLn8Y23347brh1rPaq"><!--pnid:KJ9WM1mxAUkkZK3JjC4pcR-->订单金额 ($)</label><input data-page-node-id="Tpfyksruyuu4jct1vhBW1A" data-cache="1" name="amt" step="0.01" type="number"></div>
+          <div data-page-node-id="sDD9tMu5OLZkgkU2NzDm35" class="fld"><label data-page-node-id="GzhItxGdUhXmM5EBN22Zmw"><!--pnid:1sKWqqzDNrrNx59r9X1J2S-->签约日期</label><input data-page-node-id="Z9gl2Jm3MHxgNF6SWp71LA" data-cache="1" name="date" type="date"></div>
+          <div data-page-node-id="qiIfeFbMp3IWJeJVZZFWQG" class="fld"><label data-page-node-id="MEQkcG0cgdDyRT9dmoccCM"><!--pnid:dusVN2vunZwkZx59nXvMmS-->订单状态</label><select data-page-node-id="doU5qzVwYd3MchPcsSS8m1" data-cache="1" name="status"></select></div>
+          <div data-page-node-id="v7Fh31r6walMt3RmVPLmIw" class="fld"><label data-page-node-id="HgDAQrzTcuFoYK7bdr3TSv"><!--pnid:aVBLgFOiwGGEbMJV9kHsXm-->回款状态</label><select data-page-node-id="tJ8PlbQbiSog0dg9PYytBW" data-cache="1" name="paystatus"></select></div>
+          <div data-page-node-id="u1YkwXPLHq5vPrF7dwncOj" class="fld"><label data-page-node-id="9SUr672DPrXBez8SwSYnEb"><!--pnid:ecvSRlrm32X0SSgBgbvhty-->备注</label><input data-page-node-id="QyOF5M876YGg5HzzbrCFHO" data-cache="1" name="note" type="text"></div>
+        </div>
+        <button data-page-node-id="DJofjOv9GQjdQ3WXTSivLJ" class="btn" type="submit"><!--pnid:W5ZnPmfraWSZkgFaLM7WNy-->提交订单</button>
+        <div data-page-node-id="RgD1fwYamks0UxDrivVPA9" class="msg" id="m-order"></div>
+      </form>
+    </div>
+
+    <div data-page-node-id="aV9Wmc2Wwt6W8vSgYtC43B" class="card">
+      <h2 data-page-node-id="tXp7KNdwujv8nDjlvpEX0b"><!--pnid:4snOfl5Q17cDsQQGI6MxmB-->登记回款</h2>
+      <form data-page-node-id="6kys13KbuaSyOAKDZH95tE" id="f-pay">
+        <div data-page-node-id="KiQGhY6xtfNgh78uWS3scm" class="form-grid">
+          <div data-page-node-id="10edbUGgxGYykLewW8JoyQ" class="fld"><label data-page-node-id="3sYBG4sbU2OV1rw1uSfKGt"><!--pnid:alQsnxgWVQ6Ch3SugoigXC-->关联订单（PO / PI）</label><input data-page-node-id="BndIiLNMQBzbtNERRyzoOv" data-cache="1" name="ref" type="text"></div>
+          <div data-page-node-id="RZ422DKxbthBEAydm7198h" class="fld"><label data-page-node-id="milFVtDIMNZH422pDrfq4F"><!--pnid:zbrjvVIqE7Ru3csWM2Mw3N-->客户</label><select data-page-node-id="PET85m5NyqIqhxQt9QrIsX" data-cache="1" name="cust"></select></div>
+          <div data-page-node-id="TYanGMY7LGNDcKodiulCBl" class="fld"><label data-page-node-id="NrNjdq5OJ5QxGhQTOKCQz8"><!--pnid:9xCIjkjmwLlu660F2HUVsI-->回款金额 ($)</label><input data-page-node-id="wUkJvwUktZKhE0NhvDlQTx" data-cache="1" name="amt" step="0.01" type="number"></div>
+          <div data-page-node-id="R1Ilmw5wngqSMy91abWu3G" class="fld"><label data-page-node-id="x3Y9s40vFU3n3S7vEtuUrf"><!--pnid:aiukNlCRiSjVdNA41fy7yp-->订单金额 ($)</label><input data-page-node-id="muovgWFMdSUIMyotq3D2z9" data-cache="1" name="oamt" step="0.01" type="number"></div>
+          <div data-page-node-id="7r0gDKBO3NiHZyBI9hjryT" class="fld"><label data-page-node-id="HKni5iPDzRuoBqC8gMCUfc"><!--pnid:auiwwBIAUXYDLgb5GWsqWk-->回款日期</label><input data-page-node-id="G1LiNrvnkwF3Cv4m1cdMmJ" data-cache="1" name="date" type="date"></div>
+          <div data-page-node-id="yoRibxw0doqR8tOhlxZ4wb" class="fld"><label data-page-node-id="VCGBkDkz3JYTxhnHFqgn4E"><!--pnid:sc5oe4H7iYrTjbg8uHAwaJ-->回款方式</label><select data-page-node-id="lFTjxRIAqDbwGG9hqJ8y3o" data-cache="1" name="way"></select></div>
+          <div data-page-node-id="hiVA3ws9HjzLaeeeWcU6zt" class="fld"><label data-page-node-id="3kuOWSxMRnShpGEv1XDZnd"><!--pnid:KOa3bWHYSJVYhgtIDS2cWY-->状态</label><select data-page-node-id="KDcS1tMjStoL2bS3qlWVYT" data-cache="1" name="status"></select></div>
+          <div data-page-node-id="H2btmkFNZQuQqHoFBVBsxj" class="fld"><label data-page-node-id="yJO3s5klwlsBbVVaIV21ry"><!--pnid:DUrfiayFFdfRL0ZoF6h2R5-->备注</label><input data-page-node-id="XRCQvvDk6BDn4C2XzPOGcd" data-cache="1" name="note" type="text"></div>
+        </div>
+        <button data-page-node-id="np8IP8XMZLIcrwoFQXZ1O2" class="btn" type="submit"><!--pnid:Q3RxtCVJJqJU2PEbWEJZHn-->提交回款</button>
+        <div data-page-node-id="SoljmuQq2X7W1jEsz6Nu8S" class="msg" id="m-payf"></div>
+      </form>
+    </div>
+
+    <div data-page-node-id="bP5X7IsEyQ6Hr1qP4ByhGp" class="card">
+      <h2 data-page-node-id="pay77FItPyKI1cLLpILfIu"><!--pnid:eochHgskhjn1Z4ZFivG69w-->更新可售库存</h2>
+      <form data-page-node-id="A50d4iRoieniloyeOmGBW3" id="f-inv">
+        <div data-page-node-id="jFUhVkxvUEM81q9jfBELoQ" class="form-grid">
+          <div data-page-node-id="Y0SX3JJqiMFkRj8rxrLEfs" class="fld"><label data-page-node-id="jzj2Kl50JrbXok4EBT02q7"><!--pnid:Wg1ixMmWXSoNlorvvBoPd3-->产品型号</label><input data-page-node-id="MOw8OEU06wCWnUAfJsaHRv" data-cache="1" name="model" type="text"></div>
+          <div data-page-node-id="O6gMaqj2NSOCPS48CvywBz" class="fld"><label data-page-node-id="Lch1oVr8w0AFZNLC87IWoy"><!--pnid:ok5OjoQUuCSzPkUsWp7Jpt-->发货编号</label><input data-page-node-id="4mmW8I9tA0Vb6LaTItZsuu" data-cache="1" name="ship" type="text"></div>
+          <div data-page-node-id="Jz0NH5CEVFhZgIujxnb1ri" class="fld"><label data-page-node-id="VIhHUsI4TEIB5MfQxTI0C1"><!--pnid:y02AUWG9GDYdLBSBHNx7tO-->库存数量</label><input data-page-node-id="BuMnPnFtvS63BSOXBl6a2z" data-cache="1" name="qty" type="number"></div>
+          <div data-page-node-id="yVcZUZipBL8yaAftDS7oKa" class="fld"><label data-page-node-id="IOomdrdhR0FUBSd0ppCQWq"><!--pnid:bllgAL4DUi8V0yTQF13Ow9-->仓库</label><select data-page-node-id="geM2N7l9b74wjhigNL2dnh" data-cache="1" name="wh"></select></div>
+          <div data-page-node-id="GVUedADccxklpUwNJiNUDy" class="fld"><label data-page-node-id="bbdq5MXMLLIdrxZB0sR6q9"><!--pnid:QrRBSPJBGOJpebrc9lfrNg-->库存状态</label><select data-page-node-id="ZpMpJlM2cCvli7QCcKG9iH" data-cache="1" name="status"></select></div>
+          <div data-page-node-id="VvnEIAQcBQwVWNff0urDEk" class="fld"><label data-page-node-id="sEeIABH6FD8qGQtS0QTLF5"><!--pnid:0mDwqYfcMDR43RUrxiXWaQ-->备注</label><input data-page-node-id="TQ1NzrS5XHXCXdfgOgTQ34" data-cache="1" name="note" type="text"></div>
+        </div>
+        <button data-page-node-id="qFh4C2Eu3UMLe0N5fqMLn3" class="btn" type="submit"><!--pnid:kK0JTLaB9QspuTLOLOQyY9-->提交库存</button>
+        <div data-page-node-id="16zme8meNutaRDLLDKIUPO" class="msg" id="m-inv"></div>
+      </form>
+    </div>
+
+    <div data-page-node-id="m4xuDxLZ7omgZBluu5LfiB" class="card">
+      <h2 data-page-node-id="cmwcPXvGuMQK8ZCmn2dp3a"><!--pnid:ltSL8aKXMviHdvqybQEmOn-->设置客户报价</h2>
+      <form data-page-node-id="Pr2cag57HFPki5f6LaxBvq" id="f-prc">
+        <div data-page-node-id="qc3ejyrzdd0DusMRQTtTUf" class="form-grid">
+          <div data-page-node-id="WUKUjQaoNpl8OZeL6xHNhW" class="fld"><label data-page-node-id="nufnaEK50ep4aPZKV62B96"><!--pnid:2QKu5DDkU54kJHaT0LU89S-->产品型号</label><input data-page-node-id="sIQiyki0eYrMcBNCKDIHE2" data-cache="1" name="model" type="text"></div>
+          <div data-page-node-id="AjcH6vZiy8JbEMwoBZqwPj" class="fld"><label data-page-node-id="yrFhKugY12MH2t3gQNtmZ8"><!--pnid:L5ahkmkOyL3H0DYyoYc1Pm-->客户</label><select data-page-node-id="oOdMeSrVpYAQqmp7Plp12h" data-cache="1" name="cust"></select></div>
+          <div data-page-node-id="dSSHPeukfLDAd6DcErmO09" class="fld"><label data-page-node-id="wGUR4HFfYdkbb1CxAkZLov"><!--pnid:Z93dKv7z0h7wVu6y8SwyyB-->客户单价 ($)</label><input data-page-node-id="0mbOich5PH1kUB0zIs2wbd" data-cache="1" name="price" step="0.01" type="number"></div>
+          <div data-page-node-id="QoeioUTgiGmnUeWWMznqH8" class="fld"><label data-page-node-id="nFtjwyo4rufo1KToCToIIz"><!--pnid:krC6wZvLa5DWRnabo0n6VE-->标准价 ($)</label><input data-page-node-id="GwDdIjhUP6cFMbKmrsA7Rf" data-cache="1" name="std" step="0.01" type="number"></div>
+          <div data-page-node-id="zT58Oyv6vjPqN05QCOvuW6" class="fld"><label data-page-node-id="DEHiVUqoqYQu0Uwnv3x61U"><!--pnid:ovuAsahly9K78iOqdSQMg1-->生效日期</label><input data-page-node-id="HrLQlcUgznjnaJnHufEKKO" data-cache="1" name="date" type="date"></div>
+          <div data-page-node-id="vunXZU7d7RQjLX7THX3IhJ" class="fld"><label data-page-node-id="RecMQlDHhp18Rf9QGlVlEF"><!--pnid:zR1APUQd6tAMWWBjWENtP3-->备注</label><input data-page-node-id="EP4mufgQaiyyPxzwNun9GK" data-cache="1" name="note" type="text"></div>
+        </div>
+        <button data-page-node-id="jqGfKN8WToASc9q2y9GhTc" class="btn" type="submit"><!--pnid:LKj4GFj6Hmi5pKzNbE67ii-->保存报价</button>
+        <div data-page-node-id="jUa4iiaUnnD1SsXnClqeas" class="msg" id="m-prc"></div>
+      </form>
+      <div data-page-node-id="nVz4k9HUArty3zf42lKq8p" class="note" style="margin-top:12px"><!--pnid:RCIqivLUfLbjrLUoxNyqhF-->同一型号可给不同客户设不同价：先录标准价，再逐客户录专属价，报价页会自动算出折扣率。</div>
+    </div>
+
+    <div data-page-node-id="j5SpRoLNjTZAMJgj0Mm2aS" class="card">
+      <h2 data-page-node-id="4k8l574aglOehICEuhPuDK"><!--pnid:lYdICSkv9XvHUGSIfD84u6-->客户跟进更新</h2>
+      <form data-page-node-id="P9tRY0Txh6x8j9VEbo33b9" id="f-follow">
+        <div data-page-node-id="1QNy0SEt6QvzHboUtOhnYp" class="form-grid">
+          <div data-page-node-id="lXlbgI6EhiNZhOlM1QaHxQ" class="fld"><label data-page-node-id="b7584VJnBWoK9tt0chc79w"><!--pnid:fH2QgI1EfJbjHhEEnHcj3k-->客户</label><select data-page-node-id="HVyEqynw90JHzheKiuzwYD" name="cust"></select></div>
+          <div data-page-node-id="iu1tzzoYHAoje0FRjXaITG" class="fld"><label data-page-node-id="MFdahYAKBoGxr2kKtVE3eC"><!--pnid:y2YWsA3snBJkIoBHD45tDm-->跟进状态</label><select data-page-node-id="UMVzAKkQRqdubQx3XUffYA" name="status"></select></div>
+          <div data-page-node-id="qGE2iCNSTxXSDg3x57nTAJ" class="fld"><label data-page-node-id="ZgEFwux8PVKMhyV8Zegjxk"><!--pnid:nTpTbJvRWfzsaTOV1S5pc1-->下次跟进日期</label><input data-page-node-id="uQ7zjdg7jmCzRQeSZu2DCA" name="next" type="date"></div>
+          <div data-page-node-id="AmRanV0AvHLqJ7NERfYKBC" class="fld"><label data-page-node-id="BKbwYKObU6zsFSOhsmsHp1"><!--pnid:rCOcffwDglUtB27kV1azKG-->联系人</label><input data-page-node-id="FOtbNJpphLvjQ6WsMYyZh5" name="contact" type="text"></div>
+          <div data-page-node-id="dKXTGybaR8SLgHi4j5PVVC" class="fld"><label data-page-node-id="UkFzjQ7BvbS0PbpxcUt5S3"><!--pnid:QEgqdggJiNy621KSXZH9jz-->电话</label><input data-page-node-id="Nc2coZa0mYsyYCbe4Mtqq0" name="tel" type="text"></div>
+          <div data-page-node-id="DubGOQGTFqerhQK3rlQgGd" class="fld"><label data-page-node-id="iHYPchdAA76h1TDXIu8pzs"><!--pnid:k2kWZxVoVXERl9HrrSueZm-->邮箱</label><input data-page-node-id="4nh3ZWZOerJlhAcfChcMpb" name="mail" type="text"></div>
+        </div>
+        <button data-page-node-id="DnXRUUwHwJqKJ0ZOAuwJrg" class="btn" type="submit"><!--pnid:mEIuK4IR0JD85F9yXkwi8i-->保存跟进信息</button>
+        <div data-page-node-id="1xAmIhM2vAvROvCVJsJaeP" class="msg" id="m-follow"></div>
+      </form>
+      <div data-page-node-id="4f7MkCdkvnzjjCGQnhZKe8" class="note" style="margin-top:12px"><!--pnid:RAdGSkk16xirFgwITac5rJ-->邮件往来：把客户邮件内容发给 WorkBuddy，我可以直接提炼成订单 / 回款 / 跟进记录写回这张表。</div>
+    </div>
+  </div>
+</div>
+
+<button data-page-node-id="U9la9ncRVxiqbZuFZOZljh" id="ag-fab" title="问小勾" type="button"><!--pnid:NKsueoF2LclL4SLZGFrpUp-->问小勾</button>
+<div data-page-node-id="MNd6ziBYc5zjattcfCeBde" id="ag-panel">
+  <div data-page-node-id="E8QvZ0NCUiQXy4VOeZLuFj" id="ag-head">
+    <div data-page-node-id="aNYiEgno2ZKEWr1T1w057L"><b data-page-node-id="LVtb1MUisCA2yc9fHaEHrv"><!--pnid:1Ukw6tSeBuha0Mk86U4fkL-->小勾助手</b><span data-page-node-id="oHeyobvtp3L5Lhsn4cybUH" class="sub"><!--pnid:vfQqbXJSRzOTeEDaBJFIH9-->查库秒回 · 判断类问题转小勾（需上线处理）</span></div>
+    <button data-page-node-id="uGof0ASvqKtIyDnjy9VJMR" aria-label="关闭" id="ag-close" type="button"><!--pnid:LWUgeqraOrCyVY0WmcQmfD-->×</button>
+  </div>
+  <div data-page-node-id="OzqzBW3VspCeZRNVdi7RDh" data-sp-bindable="database" data-sp-database-id="b2G9Di3TqZTOpUwAcv2mU0" id="ag-msgs"></div>
+  <div data-page-node-id="zwYoRKNobvXDXfvwhnnsbt" id="ag-quick">
+    <button data-page-node-id="DOGHNfi3sR2Wbj2FwoI3At" data-q="查一下 L3 的基准价和箱规" type="button"><!--pnid:ycxOAo66yxB0DteiVUwLzP-->查基准价</button>
+    <button data-page-node-id="I0QDwg4SmUgBxy6iIiiWfl" data-q="M4 电池在库里吗" type="button"><!--pnid:UTGNb2Bj8xozkIxdKsfhQd-->查产品</button>
+    <button data-page-node-id="ObkVKGSXilg8OM2skmestB" data-q="H30T 之前最低卖过多少" type="button"><!--pnid:fMSnTABXQAeuJLuAVvFh5X-->历史最低价</button>
+    <button data-page-node-id="KmmcFxefemcLhZVWDGp4SM" id="ag-new" type="button"><!--pnid:O0tJaaSpZPjsZZHSu7n0XN-->新增产品 / 报价</button>
+  </div>
+  <form data-page-node-id="phgtmM0xucOQzAJT1jh1I3" id="ag-form">
+    <h3 data-page-node-id="IDCYffRU2V7BQ7WEhQ2Kn3"><!--pnid:vn6naYlHNsJa5icGDZm6Iy-->新增产品与报价申请（提交后由小勾预览，你确认后才写腾讯文档）</h3>
+    <div data-page-node-id="L0nkzdjJ7hNMEb6dZK6lHV" class="row"><input data-page-node-id="KNGjNxay9645V94HAGpbKf" id="ag-f-name" placeholder="产品名 *" required><input data-page-node-id="YWwlQpzLtkHsohSwitC7Hd" id="ag-f-sku" placeholder="SKU"></div>
+    <div data-page-node-id="WewwovDWxG1dR0Nmbi0VXE" class="row"><input data-page-node-id="YmaD8ZilHL6aqQ0rerXHgs" id="ag-f-ean" placeholder="EAN"><select data-page-node-id="v6gNib66gEuKJexJ1zdOrx" id="ag-f-cat"><option data-page-node-id="OeUzMTJRVliUwO3m2JykoR" value="配件"><!--pnid:zDJHsBqE48GTVc3Jf8FRDj-->配件</option><option data-page-node-id="mLyNMcNbseWzTtds9yxYc4" value="飞机"><!--pnid:V1LCVSNEtZVnMfwmEpYcpB-->飞机</option></select></div>
+    <div data-page-node-id="P4Y9SMR77jMysoJkk7nfxs" class="row"><input data-page-node-id="pPkGvDQnTSbWuYDP92xbYE" id="ag-f-price" placeholder="基准价 USD *" required step="0.01" type="number"><input data-page-node-id="9oHIE1tcSW3ax7kqyevZ7u" id="ag-f-carton" placeholder="每箱数量" step="1" type="number" value="1"></div>
+    <div data-page-node-id="69MHGUMdAZvHMRqi64KYP4" class="row"><input data-page-node-id="0ThhezwC2WzOlB7xiUw7OA" id="ag-f-note" placeholder="备注（可选）"></div>
+    <div data-page-node-id="Ip5wOvHy1J02MfmwNqA9U5" class="act"><button data-page-node-id="wXX4FIFyxaN1FvdIkSo9hZ" id="ag-f-cancel" type="button"><!--pnid:JYOHncSDnLwCev77gQShmm-->取消</button><button data-page-node-id="KWuITbXW18PXv7ckTu4LMc" class="go" type="submit"><!--pnid:BGaJ6DiNWeL8lC0ydqBCeb-->提交申请</button></div>
+  </form>
+  <div data-page-node-id="g5oBJf0U8Tsj28HE2xRMbu" id="ag-input-row"><input data-page-node-id="HTmxhCWLItNPLLjYm6aZNB" id="ag-input" placeholder="问产品、查库、配件通用性…" type="text"><button data-page-node-id="gFTuaQ3vGNuB53kGjcAhNt" id="ag-send" type="button"><!--pnid:xxC07GhuNDyhNXZ3rGMZRb-->发送</button></div>
+</div>
+
+<script data-page-node-id="q4zzOv3UUwY2gopYg20EcG" data-pnid-children="9V41Ytul1K5ANfguKBXmN6">
+(function(){
+  var db = window.__SMART_PAGE__ && window.__SMART_PAGE__.database;
+  var ID = {
+    cust: 'mAieGRu9CJg5tFtnDDZpxF',
+    ord:  'pmbpu6H9ZTEOasM7J80G2C',
+    pay:  'TeGqPobi3s1st7GoF3PeBY',
+    inv:  'MBjGrKW7bzSzgA8xtPrtN9',
+    prc:  'H12PKOWDKYUftu2Nn8DT6M',
+    hist: 'ajjVseYOLbM5U8o7YAZDIZ',   // 客户历史成交价：price_lib.py 写入，页面只读
+    ctc:  'CLOP7O2vBoAjIy7yprrSsE',
+    snap: 'jIXlg2aJKBM5pYv1XOA6IB',   // 报价图快照：由 build_quote_image_v2.py 写入，页面只读
+    unf:  'PGo4Y4n2WiFGh1UEpXgZbl'    // 未履约订单：unfulfilled_lib.py 写入，页面只读
+  };
+  var OPT = {};
+  var DATA = {cust:[], ord:[], pay:[], inv:[], prc:[], ctc:[], snap:[], hist:[], base:[], ask:[], unf:[]};
+
+  function hasDb(){ return !!db; }
+  function money(n){
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    return '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:2});
+  }
+  function dstr(v){
+    if (!v) return '';
+    try { return String(v).slice(0,10); } catch(e){ return ''; }
+  }
+  function escapeHtml(s){
+    var t = String(s === null || s === undefined ? '' : s);
+    return t.split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;').split("'").join('&#39;');
+  }
+  var esc = escapeHtml;
+  // 物流信息：http(s) 链接渲染成可点击「查询物流」，否则按纯文本显示
+  function trackLink(v){
+    var t = String(v === null || v === undefined ? '' : v).trim();
+    if (!t) return '';
+    if (t.indexOf('http://') === 0 || t.indexOf('https://') === 0){
+      return '<a href="' + escapeHtml(t) + '" target="_blank" rel="noopener">查询物流</a>';
+    }
+    return escapeHtml(t);
+  }
+  // 来源文件名较长，列里只显示日期部分（如「更新10-30」），完整名放 title 悬停查看
+  function srcShort(f){
+    var t = String(f || '');
+    var m = t.match(/(\d{2}-\d{2})/) || t.match(/(\d{4}-\d{2}-\d{2})/);
+    if (m) return '更新' + m[1].slice(-5);
+    return t.replace(/\.(xlsx|xls|csv)$/i, '');
+  }
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function el(id){ return document.getElementById(id); }
+  // 记录主键：SDK 的 db.query 返回的记录里主键字段是 `_id`（见 database-sdk-contract.md §6），
+  // 不是 record_id。历史代码误用 record_id → updateRecord 拿不到 id，保存直接失败。
+  function recId(r){ return (r && (r._id || r.id || r.record_id)) || ''; }
+  function mark(node, dbid){
+    if (!node) return;
+    node.setAttribute('data-sp-bindable','database');
+    node.setAttribute('data-sp-database-id', dbid);
+  }
+
+  var DATABASE_ID = 'pmbpu6H9ZTEOasM7J80G2C';
+
+  function fetchPage(cursor, which){
+    if (which === 'cust') { return db.query({ databaseId: 'mAieGRu9CJg5tFtnDDZpxF', pageSize: 200, startCursor: cursor }); }
+    if (which === 'ord')  { return db.query({ databaseId: 'pmbpu6H9ZTEOasM7J80G2C', pageSize: 200, startCursor: cursor, sorts: [{ property: '签约日期', direction: 'descending' }] }); }
+    if (which === 'pay')  { return db.query({ databaseId: 'TeGqPobi3s1st7GoF3PeBY', pageSize: 200, startCursor: cursor, sorts: [{ property: '回款日期', direction: 'descending' }] }); }
+    if (which === 'inv')  { return db.query({ databaseId: 'MBjGrKW7bzSzgA8xtPrtN9', pageSize: 200, startCursor: cursor, sorts: [{ property: '更新日期', direction: 'descending' }] }); }
+    if (which === 'prc')  { return db.query({ databaseId: 'H12PKOWDKYUftu2Nn8DT6M', pageSize: 200, startCursor: cursor, sorts: [{ property: '最近成交日', direction: 'descending' }] }); }
+    if (which === 'hist') { return db.query({ databaseId: 'ajjVseYOLbM5U8o7YAZDIZ', pageSize: 200, startCursor: cursor }); }
+    if (which === 'ctc')  { return db.query({ databaseId: 'CLOP7O2vBoAjIy7yprrSsE', pageSize: 200, startCursor: cursor }); }
+    if (which === 'sync') { return db.query({ databaseId: '1aFO35ueh09KWblR7yaYgC', pageSize: 200, startCursor: cursor, sorts: [{ property: '同步日期', direction: 'descending' }] }); }
+    if (which === 'quote') { return db.query({ databaseId: 'sZIhhk2Ygvup8aizFSxqG6', pageSize: 200, startCursor: cursor }); }
+    if (which === 'ask')  { return db.query({ databaseId: 'b2G9Di3TqZTOpUwAcv2mU0', pageSize: 200, startCursor: cursor }); }
+    if (which === 'unf')  { return db.query({ databaseId: 'PGo4Y4n2WiFGh1UEpXgZbl', pageSize: 200, startCursor: cursor }); }
+    if (which === 'tpl')   { return db.query({ databaseId: 'vMQAYp289t0314apSGjTqc', pageSize: 20, startCursor: cursor }); }
+    if (which === 'osd')  { return db.query({ databaseId: '9JEOGEMv35eJZNyGI0mHTv', pageSize: 500, startCursor: cursor }); }
+    if (which === 'snap') { return db.query({ databaseId: 'jIXlg2aJKBM5pYv1XOA6IB', pageSize: 500, startCursor: cursor, sorts: [{ property: '排序', direction: 'ascending' }] }); }
+    return Promise.reject(new Error('unknown table'));
+  }
+
+  function loadAll(which, cb){
+    if (!hasDb()) { cb([]); return; }
+    var acc = [];
+    function page(cursor, guard){
+      if (guard > 100) { cb(acc); return; }
+      fetchPage(cursor, which).then(function(res){
+        var rows = (res && res.results) || [];
+        acc = acc.concat(rows);
+        var next = res && res.nextCursor;
+        if (res && res.hasMore && next && next !== cursor && rows.length) { page(next, guard + 1); }
+        else { cb(acc); }
+      }).catch(function(err){ console.error('[database] query failed:', err); cb(acc); });
+    }
+    page(undefined, 0);
+  }
+
+  function schemaOf(which){
+    if (which === 'cust') { return db.getSchema({ databaseId: 'mAieGRu9CJg5tFtnDDZpxF' }); }
+    if (which === 'ord')  { return db.getSchema({ databaseId: 'pmbpu6H9ZTEOasM7J80G2C' }); }
+    if (which === 'pay')  { return db.getSchema({ databaseId: 'TeGqPobi3s1st7GoF3PeBY' }); }
+    if (which === 'inv')  { return db.getSchema({ databaseId: 'MBjGrKW7bzSzgA8xtPrtN9' }); }
+    if (which === 'prc')  { return db.getSchema({ databaseId: 'H12PKOWDKYUftu2Nn8DT6M' }); }
+    if (which === 'hist') { return db.getSchema({ databaseId: 'ajjVseYOLbM5U8o7YAZDIZ' }); }
+    if (which === 'ctc')  { return db.getSchema({ databaseId: 'CLOP7O2vBoAjIy7yprrSsE' }); }
+    if (which === 'sync') { return db.getSchema({ databaseId: '1aFO35ueh09KWblR7yaYgC' }); }
+    if (which === 'quote') { return db.getSchema({ databaseId: 'sZIhhk2Ygvup8aizFSxqG6' }); }
+    if (which === 'tpl')   { return db.getSchema({ databaseId: 'vMQAYp289t0314apSGjTqc' }); }
+    if (which === 'osd')  { return db.getSchema({ databaseId: '9JEOGEMv35eJZNyGI0mHTv' }); }
+    if (which === 'snap') { return db.getSchema({ databaseId: 'jIXlg2aJKBM5pYv1XOA6IB' }); }
+    if (which === 'unf')  { return db.getSchema({ databaseId: 'PGo4Y4n2WiFGh1UEpXgZbl' }); }
+    return Promise.reject(new Error('unknown table'));
+  }
+
+  function getSchema(which, cb){
+    if (!hasDb()) { cb(); return; }
+    schemaOf(which).then(function(s){
+      (s.properties || []).forEach(function(f){
+        if ((f.type === 'select' || f.type === 'multi_select') && f.config && f.config.options){
+          OPT[f.name] = OPT[f.name] || [];
+          f.config.options.forEach(function(o){ OPT[f.name].push({text:o.text, id:o.id}); });
+        }
+      });
+      cb();
+    }).catch(function(err){ console.error('[database] schema failed:', err); cb(); });
+  }
+
+  function fillSelect(sel, field, placeholder){
+    if (!sel) return;
+    var seen = {};
+    var html = placeholder ? '<option value="">' + placeholder + '</option>' : '';
+    (OPT[field] || []).forEach(function(o){
+      if (seen[o.text]) return; seen[o.text] = 1;
+      html += '<option value="' + escapeHtml(o.text) + '">' + escapeHtml(o.text) + '</option>';
+    });
+    sel.innerHTML = html;
+  }
+
+  // ---------- tabs ----------
+  var tabs = document.querySelectorAll('.tab');
+  for (var i = 0; i < tabs.length; i++){
+    tabs[i].onclick = function(){
+      for (var j = 0; j < tabs.length; j++) tabs[j].className = 'tab';
+      this.className = 'tab on';
+      var ps = document.querySelectorAll('.panel');
+      for (var k = 0; k < ps.length; k++) ps[k].className = 'panel';
+      el('p-' + this.getAttribute('data-tab')).className = 'panel on';
+    };
+  }
+
+  // ---------- overview ----------
+  function renderOverview(){
+    var ordAmt = 0, paid = 0, orderAmtPay = 0, todo = 0;
+    DATA.ord.forEach(function(r){ ordAmt += num(r['订单金额']); if (num(r['欠数']) > 0) todo++; });
+    DATA.pay.forEach(function(r){ paid += num(r['回款金额']); orderAmtPay += num(r['订单金额']); });
+    var unpaid = Math.max(ordAmt - paid, 0);
+
+    mark(el('k-ordamt'), ID.ord); el('k-ordamt').textContent = money(ordAmt);
+    el('k-ordcnt').textContent = DATA.ord.length + ' 笔订单';
+    mark(el('k-paid'), ID.pay); el('k-paid').textContent = money(paid);
+    mark(el('k-unpaid'), ID.pay); el('k-unpaid').textContent = money(unpaid);
+    mark(el('k-cust'), ID.cust); el('k-cust').textContent = DATA.cust.length;
+    mark(el('k-todo'), ID.ord); el('k-todo').textContent = todo;
+
+    var invQty = 0, sku = {};
+    DATA.inv.forEach(function(r){
+      invQty += num(r['库存数量']);
+      var m = r['产品型号'] || '未命名';
+      sku[m] = (sku[m] || 0) + num(r['库存数量']);
+    });
+    mark(el('k-inv'), ID.inv); el('k-inv').textContent = invQty.toLocaleString('en-US');
+    el('k-invsku').textContent = Object.keys(sku).length + ' 个型号';
+
+    // 客户业绩榜
+    var byCust = {};
+    DATA.ord.forEach(function(r){ var c = r['关联客户'] || '未指定'; byCust[c] = (byCust[c] || 0) + num(r['订单金额']); });
+    var arr = Object.keys(byCust).map(function(k){ return {k:k, v:byCust[k]}; }).sort(function(a,b){ return b.v - a.v; });
+    var max = arr.length ? arr[0].v : 1;
+    var h = '';
+    arr.forEach(function(x){
+      h += '<div class="bar-row"><div class="nm" title="' + escapeHtml(x.k) + '">' + escapeHtml(x.k) + '</div>' +
+           '<div class="tr"><div class="fl" style="width:' + (x.v / max * 100).toFixed(1) + '%"></div></div>' +
+           '<div class="vv">' + money(x.v) + '</div></div>';
+    });
+    el('rank-cust').innerHTML = h || '<div class="empty">暂无订单数据</div>';
+
+    // 回款进度
+    var ph = '';
+    var pct = ordAmt ? (paid / ordAmt * 100) : 0;
+    ph += '<div class="bar-row"><div class="nm">已回款</div><div class="tr"><div class="fl" style="width:' + pct.toFixed(1) + '%;background:#1D9E75"></div></div><div class="vv">' + pct.toFixed(1) + '%</div></div>';
+    ph += '<div style="font-size:12px;color:#5A6B7C;margin-top:8px">订单额 ' + money(ordAmt) + '　已收 ' + money(paid) + '　待收 <b style="color:#A32D2D">' + money(unpaid) + '</b></div>';
+    var byPay = {};
+    DATA.ord.forEach(function(r){ var s = r['回款状态'] || '未知'; byPay[s] = (byPay[s] || 0) + num(r['订单金额']); });
+    Object.keys(byPay).forEach(function(s){
+      var cls = s === '已回款' ? 'ok' : (s === '部分回款' ? 'warn' : 'red');
+      ph += '<div style="margin-top:6px;font-size:12px"><span class="tag ' + cls + '">' + escapeHtml(s) + '</span> ' + DATA.ord.filter(function(r){ return (r['回款状态']||'未知') === s; }).length + ' 单 · ' + money(byPay[s]) + '</div>';
+    });
+    el('pay-prog').innerHTML = ph;
+
+    // 订单状态分布
+    var bySt = {};
+    DATA.ord.forEach(function(r){ var s = r['订单状态'] || '未知'; bySt[s] = (bySt[s] || 0) + 1; });
+    var smax = 0; Object.keys(bySt).forEach(function(k){ if (bySt[k] > smax) smax = bySt[k]; });
+    var sh = '';
+    Object.keys(bySt).forEach(function(s){
+      sh += '<div class="bar-row"><div class="nm">' + escapeHtml(s) + '</div><div class="tr"><div class="fl" style="width:' + (smax ? bySt[s]/smax*100 : 0).toFixed(1) + '%"></div></div><div class="vv">' + bySt[s] + ' 单</div></div>';
+    });
+    el('dist-status').innerHTML = sh || '<div class="empty">暂无数据</div>';
+
+    // 待跟进
+    var today = new Date().toISOString().slice(0,10);
+    var fu = DATA.cust.filter(function(r){ return r['下次跟进日期']; }).sort(function(a,b){
+      return dstr(a['下次跟进日期']) < dstr(b['下次跟进日期']) ? -1 : 1;
+    }).slice(0, 12);
+    var fh = '';
+    fu.forEach(function(r){
+      var d = dstr(r['下次跟进日期']);
+      var cls = d <= today ? 'red' : 'ok';
+      fh += '<div class="bar-row"><div class="nm">' + escapeHtml(r['客户名称'] || '') + '</div>' +
+            '<div style="flex:1;font-size:12px;color:#5A6B7C">' + escapeHtml(r['跟进状态'] || '') + ' ' + escapeHtml(r['联系人'] || '') + '</div>' +
+            '<div class="vv"><span class="tag ' + cls + '">' + d + '</span></div></div>';
+    });
+    el('follow-list').innerHTML = fh || '<div class="empty">还没有设置跟进日期，可在「录入 / 跟进」页设置</div>';
+  }
+
+
+  // ---------- contacts ----------
+  function siteOf(v){
+    if (!v) return '';
+    if (typeof v === 'string') return v;
+    if (Object.prototype.toString.call(v) === '[object Array]'){
+      return v.length ? siteOf(v[0]) : '';
+    }
+    return v.link || v.url || v.text || '';
+  }
+
+  function renderProfile(){
+    var box = el('ct-profile');
+    if (!box) return;
+    var name = el('ct-cust') ? el('ct-cust').value : '';
+    var rec = null;
+    DATA.cust.forEach(function(r){ if (r['客户名称'] === name) rec = r; });
+    if (!rec){ box.textContent = '选择客户查看档案'; return; }
+    var ordAmt = 0, paid = 0, cnt = 0;
+    DATA.ord.forEach(function(r){ if (r['关联客户'] === name){ ordAmt += num(r['订单金额']); cnt++; } });
+    DATA.pay.forEach(function(r){ if (r['客户'] === name) paid += num(r['回款金额']); });
+    var unpaid = Math.max(ordAmt - paid, 0);
+    var site = siteOf(rec['官网']);
+    var rows = [
+      ['行业', escapeHtml(rec['行业'] || '')],
+      ['客户等级', escapeHtml(rec['客户等级'] || '')],
+      ['跟进状态', escapeHtml(rec['跟进状态'] || '')],
+      ['下次跟进', dstr(rec['下次跟进日期'])],
+      ['主联系人', escapeHtml(rec['联系人'] || '')],
+      ['电话', escapeHtml(rec['电话'] || '')],
+      ['邮箱', rec['邮箱'] ? escapeHtml(rec['邮箱']) : ''],
+      ['官网', site ? '<a href="' + escapeHtml(site) + '" target="_blank" rel="noopener">' + escapeHtml(site) + '</a>' : ''],
+      ['地址', escapeHtml(rec['地址'] || '')],
+      ['累计订单', money(ordAmt) + '（' + cnt + ' 笔）'],
+      ['已回款', money(paid)],
+      ['待回款', '<b style="color:#A32D2D">' + money(unpaid) + '</b>'],
+      ['备注', escapeHtml(rec['备注'] || '')]
+    ];
+    var h = '<div style="display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start">';
+    h += '<div style="font-size:15px;font-weight:600;color:var(--blue-d);width:100%">' + escapeHtml(name) + '</div>';
+    rows.forEach(function(x){
+      if (!x[1]) return;
+      h += '<div style="min-width:200px;font-size:13px"><span style="color:#5A6B7C">' + x[0] + '：</span><span>' + x[1] + '</span></div>';
+    });
+    h += '</div>';
+    box.innerHTML = h;
+    mark(box, ID.ctc);
+  }
+
+  function renderContacts(){
+    var fc = el('ct-fcust') ? el('ct-fcust').value : '';
+    var kw = (el('ct-kw') ? el('ct-kw').value : '').toLowerCase();
+    var rows = DATA.ctc.filter(function(r){
+      if (fc && r['客户名称'] !== fc) return false;
+      if (kw){
+        var t = (String(r['姓名']||'') + ' ' + String(r['职位']||'') + ' ' + String(r['邮箱']||'') + ' ' +
+                 String(r['客户名称']||'') + ' ' + String(r['备注']||'')).toLowerCase();
+        if (t.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+    var h = '';
+    rows.forEach(function(r){
+      var mail = r['邮箱'] ? '<a href="mailto:' + escapeHtml(r['邮箱']) + '">' + escapeHtml(r['邮箱']) + '</a>' : '';
+      var main = r['是否主联系人'] === '是' ? '<span class="tag ok">主联系人</span>' : '<span style="color:#93A1B0">—</span>';
+      h += '<tr><td>' + escapeHtml(r['客户名称'] || '') + '</td>' +
+           '<td>' + escapeHtml(r['姓名'] || '') + '</td>' +
+           '<td>' + escapeHtml(r['职位'] || '') + '</td>' +
+           '<td>' + mail + '</td>' +
+           '<td>' + escapeHtml(r['电话'] || '') + '</td>' +
+           '<td>' + main + '</td>' +
+           '<td>' + escapeHtml(r['来源'] || '') + '</td>' +
+           '<td>' + escapeHtml(r['备注'] || '') + '</td></tr>';
+    });
+    var body = el('tb-ctc');
+    if (body){
+      body.innerHTML = h || '<tr><td colspan="8" class="empty">没有匹配的联系人</td></tr>';
+      mark(body, ID.ctc);
+    }
+    if (el('ct-cnt')) el('ct-cnt').textContent = DATA.ctc.length;
+    renderProfile();
+  }
+
+  // ---------- orders ----------
+  function renderOrders(){
+    var c = el('f-cust').value, s = el('f-status').value, p = el('f-pay').value, kw = el('f-kw').value.toLowerCase();
+    var rows = DATA.ord.filter(function(r){
+      if (c && r['关联客户'] !== c) return false;
+      if (s && r['订单状态'] !== s) return false;
+      if (p && r['回款状态'] !== p) return false;
+      if (kw){
+        var t = (String(r['PO']||'') + ' ' + String(r['PI编号']||'') + ' ' + String(r['产品型号']||'') + ' ' + String(r['备注']||'') + ' ' + String(r['追踪号']||'')).toLowerCase();
+        if (t.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+    var h = '';
+    rows.forEach(function(r){
+      var st = r['订单状态'] || '';
+      var stc = st === '已签收' ? 'ok' : (st === '部分发货' || st === '待发货' ? 'warn' : '');
+      var ps = r['回款状态'] || '';
+      var pc = ps === '已回款' ? 'ok' : (ps === '部分回款' ? 'warn' : 'red');
+      var sg = String(r['是否签收'] || '');
+      var sgc = sg === '是' ? 'ok' : (sg ? 'warn' : '');
+      h += '<tr><td>' + dstr(r['签约日期']) + '</td><td>' + escapeHtml(r['关联客户']) + '</td><td>' + escapeHtml(r['PO']) + '</td><td>' + escapeHtml(r['PI编号']) +
+           '</td><td style="max-width:280px">' + escapeHtml(r['产品型号']) + '</td><td>' + (r['订单数量'] || '') + '</td><td><b>' + money(r['订单金额']) +
+           '</b></td><td><span class="tag ' + stc + '">' + escapeHtml(st) + '</span></td><td><span class="tag ' + pc + '">' + escapeHtml(ps) + '</span></td><td>' + (r['欠数'] || '') + '</td>' +
+           '<td style="max-width:160px;font-size:12px">' + escapeHtml(r['追踪号'] || '') + '</td>' +
+           '<td style="max-width:180px;font-size:12px">' + trackLink(r['物流信息']) + '</td>' +
+           '<td><span class="tag ' + sgc + '">' + escapeHtml(sg) + '</span></td><td style="font-size:12px;color:#6B7280;white-space:nowrap">' + escapeHtml(r['最后更新时间'] || '') + '</td></tr>';
+    });
+    el('tb-ord').innerHTML = h || '<tr><td colspan="14" class="empty">没有符合条件的订单</td></tr>';
+    el('ord-cnt').textContent = rows.length + ' / ' + DATA.ord.length + ' 笔 · 合计 ' + money(rows.reduce(function(a,r){ return a + num(r['订单金额']); }, 0));
+  }
+
+  // ---------- payments ----------
+  function renderPays(){
+    var c = el('pf-cust').value, s = el('pf-status').value, kw = el('pf-kw').value.toLowerCase();
+    var rows = DATA.pay.filter(function(r){
+      if (c && r['客户'] !== c) return false;
+      if (s && r['状态'] !== s) return false;
+      if (kw && String(r['关联订单']||'').toLowerCase().indexOf(kw) === -1) return false;
+      return true;
+    });
+    var h = '';
+    rows.forEach(function(r){
+      var st = r['状态'] || '';
+      var cls = st === '已回款' ? 'ok' : (st === '部分回款' ? 'warn' : 'red');
+      h += '<tr><td>' + escapeHtml(r['关联订单']) + '</td><td>' + escapeHtml(r['客户']) + '</td><td>' + money(r['订单金额']) + '</td><td><b>' + money(r['回款金额']) +
+           '</b></td><td>' + dstr(r['回款日期']) + '</td><td>' + escapeHtml(r['回款方式']) + '</td><td><span class="tag ' + cls + '">' + escapeHtml(st) + '</span></td><td style="max-width:220px">' + escapeHtml(r['备注']) + '</td><td style="font-size:12px;color:#6B7280;white-space:nowrap">' + escapeHtml(r['最后更新时间'] || '') + '</td></tr>';
+    });
+    el('tb-pay').innerHTML = h || '<tr><td colspan="9" class="empty">暂无回款记录</td></tr>';
+    el('pay-cnt').textContent = rows.length + ' 笔 · 合计 ' + money(rows.reduce(function(a,r){ return a + num(r['回款金额']); }, 0));
+  }
+
+  // ---------- inventory ----------
+  // 2026-10-30 改（Jerry 定）：库存按「发货编号」为主线逐条记录，不再按产品型号聚合。
+  // 同一型号的不同批次状态不同（例 M400：15 台在美仓 + 40 台航班在途），必须分开显示。
+  // 2026-10-30 再改：不再区分订单内/订单外，库存只来自「美仓订单外库存」sheet，全部为可售库存。
+  function stRank(s){
+    if (s === '在美仓') return 0;
+    if (s === '未标注') return 9;
+    return /在途|待确认航班|待派送/.test(s) ? 1 : 2;
+  }
+  function renderInv(){
+    var kw = el('if-kw').value.toLowerCase();
+    var list = DATA.inv.filter(function(r){
+      if (kw) {
+        var t = (String(r['发货编号']||'') + ' ' + String(r['产品型号']||'') + ' '
+                 + String(r['SKU']||'') + ' ' + String(r['库存状态']||'') + ' '
+                 + String(r['来源文件']||'')).toLowerCase();
+        if (t.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+    // 以「发货编号」为主线：同一批次的行连续显示，发货编号只在首行标注
+    var g = {}, order = [];
+    list.forEach(function(r){
+      var s = r['发货编号'] || '—';
+      if (!g[s]) { g[s] = []; order.push(s); }
+      g[s].push(r);
+    });
+    order.sort(function(a, b){
+      var na = /^\d/.test(a), nb = /^\d/.test(b);
+      if (na !== nb) return na ? -1 : 1;   // 数字批次优先，字母批次(如 CK0922)排后
+      if (a === b) return 0;
+      return a < b ? 1 : -1;                // 批次号大的在前
+    });
+    var h = '', shown = 0;
+    order.forEach(function(s){
+      var first = true;
+      g[s].sort(function(a, b){
+        return (stRank(a['库存状态'] || '') - stRank(b['库存状态'] || ''))
+            || String(a['产品型号'] || '').localeCompare(String(b['产品型号'] || ''));
+      }).forEach(function(r){
+        if (shown >= 300) return;
+        var q = num(r['库存数量']);
+        var ts = r['最近更新时间'] || (r['更新日期'] ? dstr(r['更新日期']) : '');
+        var src = r['来源文件'] ? srcShort(r['来源文件']) : '';
+        h += '<tr>' +
+             '<td style="font-size:12.5px;white-space:nowrap">' +
+               (first ? '<b>' + escapeHtml(s) + '</b>'
+                      : '<span style="color:#93A0B0">\u3003</span>') + '</td>' +
+             '<td>' + escapeHtml(r['产品型号'] || '未命名') + '</td>' +
+             '<td style="font-size:12px;white-space:nowrap;color:#31465C">' +
+               (r['SKU'] ? escapeHtml(String(r['SKU'])) : '<span style="color:#93A0B0">—</span>') + '</td>' +
+             '<td><span class="tag">' + escapeHtml(r['库存状态'] || '未标注') + '</span></td>' +
+             '<td><b>' + q + '</b></td>' +
+             '<td style="font-size:12px">' + ts + '</td>' +
+             '<td style="font-size:11px;color:#5A6B7C;white-space:nowrap" title="' +
+               escapeHtml(r['来源文件'] || '') + '">' + escapeHtml(src) + '</td>' +
+             '</tr>';
+        first = false; shown++;
+      });
+    });
+    el('tb-inv').innerHTML = h || '<tr><td colspan="7" class="empty">没有匹配的库存</td></tr>';
+  }
+
+  // ---------- prices ----------
+  function renderPrc(){
+    var c = el('q-cust').value, kw = el('q-kw').value.toLowerCase(), mode = el('q-mode').value;
+    var rows = DATA.prc.filter(function(r){
+      if (mode === 'cust' && c && r['客户'] !== c) return false;
+      if (kw && String(r['产品型号']||'').toLowerCase().indexOf(kw) === -1) return false;
+      return true;
+    });
+    var h = '';
+    rows.slice(0, 80).forEach(function(r){
+      var d = r['折扣率'];
+      var dts = (d === null || d === undefined) ? '' : (Number(d) * 100).toFixed(1) + '%';
+      h += '<tr><td>' + escapeHtml(r['产品型号']) + '</td><td>' + escapeHtml(r['客户']) + '</td><td><b>' + money(r['客户单价']) + '</b></td><td>' + money(r['标准价']) +
+           '</td><td>' + dts + '</td><td style="font-size:12px">' + dstr(r['最近成交日']) + '</td></tr>';
+    });
+    el('tb-prc').innerHTML = (h || '<tr><td colspan="6" class="empty">没有匹配的报价</td></tr>') + (rows.length > 80 ? '<tr><td colspan="6" class="empty">共 ' + rows.length + ' 条报价，已显示前 80 条，可用上方客户 / 型号筛选</td></tr>' : '');
+    if (c && kw){
+      var hit = rows.filter(function(r){ return r['客户'] === c && String(r['产品型号']||'').toLowerCase().indexOf(kw) > -1; });
+      if (hit.length){
+        var r0 = hit[0], d0 = r0['折扣率'];
+        el('q-box').innerHTML = '<b>' + escapeHtml(c) + '</b> 购买 <b>' + escapeHtml(r0['产品型号']) + '</b>：专属价 <b>' + money(r0['客户单价']) +
+          '</b>　（标准价 ' + money(r0['标准价']) + '，折扣 ' + ((d0 === null || d0 === undefined) ? '—' : (Number(d0)*100).toFixed(1) + '%') + '）';
+      } else {
+        el('q-box').innerHTML = '未找到 <b>' + escapeHtml(c) + '</b> 关于该型号的专属价，报价时请按标准价执行';
+      }
+    } else if (c){
+      el('q-box').innerHTML = '已筛选 <b>' + escapeHtml(c) + '</b> 的专属价目（' + rows.length + ' 条），输入型号可精确查价';
+    } else {
+      el('q-box').innerHTML = '选择客户与产品型号，查看该客户的专属报价';
+    }
+  }
+
+
+  // ---------- 未履约订单（读「未履约订单」表，页面只读） ----------
+  function unfState(r){
+    var parts = [];
+    ['库存状态','美仓剩余缺口','已采购未交','状态备注','订单备注'].forEach(function(f){
+      var v = String(r[f] === null || r[f] === undefined ? '' : r[f]).trim();
+      if (v && v !== '—') parts.push(v);
+    });
+    return parts.join('；') || '—';
+  }
+  function fillUnfCust(){
+    var sel = el('unf-cust');
+    if (!sel) return;
+    var keep = sel.value;
+    var seen = {}, h = '<option value="">全部客户</option>';
+    DATA.unf.forEach(function(r){
+      var c = String(r['客户'] || '');
+      if (c && !seen[c]) { seen[c] = 1; h += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }
+    });
+    if (sel.innerHTML !== h) sel.innerHTML = h;
+    sel.value = keep;
+  }
+  function renderUnf(){
+    if (!el('unf-cust')) return;
+    fillUnfCust();
+    var c = el('unf-cust').value;
+    var kw = String(el('unf-kw').value || '').trim().toLowerCase();
+    var miss = el('unf-miss').checked;
+    var rs = DATA.unf.filter(function(r){
+      if (c && String(r['客户'] || '') !== c) return false;
+      if (miss && String(r['倒数第三页'] || '') !== '未列') return false;
+      if (kw){
+        var blob = ['PO','PI','产品名称','库存状态','美仓剩余缺口','已采购未交','状态备注','订单备注']
+          .map(function(f){ return String(r[f] || ''); }).join(' ').toLowerCase();
+        if (blob.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+    var qty = 0, missN = 0, custs = {}, sts = {};
+    rs.forEach(function(r){
+      qty += num(r['未履约数量']);
+      custs[String(r['客户'] || '')] = 1;
+      if (String(r['倒数第三页'] || '') === '未列') missN++;
+      sts[String(r['库存状态'] || '')] = 1;
+    });
+    var cards = [
+      ['匹配订单', rs.length + ' 笔', ''],
+      ['未履约件数', qty.toLocaleString('en-US') + ' 件', '件数口径'],
+      ['涉及客户', Object.keys(custs).length + ' 家', ''],
+      ['未列待确认', missN + ' 笔', '倒数第三页没列']
+    ];
+    el('unf-cards').innerHTML = cards.map(function(x){
+      return '<div class="kpi"><div class="lb">' + esc(x[0]) + '</div><div class="vl">' + esc(x[1]) + '</div><div class="ex">' + esc(x[2]) + '</div></div>';
+    }).join('');
+    var batches = {}, srcs = {};
+    DATA.unf.forEach(function(r){
+      if (r['批次']) batches[String(r['批次'])] = 1;
+      if (r['来源文件']) srcs[String(r['来源文件'])] = 1;
+    });
+    var asOf = Object.keys(batches).sort().pop() || '—';
+    var src = Object.keys(srcs).sort().pop() || '—';
+    el('unf-box').innerHTML = (c || kw || miss)
+      ? '当前范围：<b>' + esc(c || '全部客户') + '</b>' +
+        (kw ? ' × 关键词「<b>' + esc(kw) + '</b>」' : '') +
+        (miss ? ' × <b>只看未列</b>' : '') + '，共 <b>' + rs.length + '</b> 笔 / <b>' +
+        qty.toLocaleString('en-US') + '</b> 件。状态里的缺口 / 剩余 / 采购未交是<b>产品级汇总</b>，别直接对客户报成某一单的量。'
+      : '选客户 + 输关键词即可查未履约订单；状态取自倒数第三页，缺口 / 剩余 / 采购未交是产品级汇总。';
+    el('unf-box').innerHTML += '<div style="font-size:11px;color:var(--t3);margin-top:6px">数据源：CRM「未履约订单」表，共 ' +
+      DATA.unf.length + ' 笔，更新至 ' + esc(asOf) + '；源文件 ' + esc(src) + '。每次订单 Excel 同步后自动刷新。</div>';
+    var sorted = rs.slice().sort(function(a,b){
+      return String(a['客户'] || '').localeCompare(String(b['客户'] || '')) ||
+             String(a['PI'] || '').localeCompare(String(b['PI'] || ''));
+    });
+    var h = '';
+    sorted.slice(0, 200).forEach(function(r){
+      var m = String(r['倒数第三页'] || '');
+      var q = num(r['未履约数量']);
+      var st = unfState(r);
+      var bad = m === '未列';
+      var tag = bad ? '<span class="tag red">未列</span>' : '<span class="tag ok">已列</span>';
+      h += '<tr' + (bad ? ' style="background:#FFF6F6"' : '') + '>' +
+           '<td>' + esc(r['客户']) + '</td>' +
+           '<td>' + esc(r['PO'] || '—') + '</td>' +
+           '<td>' + esc(r['PI'] || '—') + '</td>' +
+           '<td>' + esc(r['产品名称']) + '</td>' +
+           '<td style="text-align:center;font-weight:700;color:#A32D2D;white-space:nowrap">' + q.toLocaleString('en-US') + '</td>' +
+           '<td>' + tag + '</td>' +
+           '<td>' + esc(st) + '</td></tr>';
+    });
+    if (!h) h = '<tr><td colspan="7" class="empty">没有匹配的未履约订单，换个更短的关键词试试</td></tr>';
+    if (sorted.length > 200) h += '<tr><td colspan="7" class="empty">共 ' + sorted.length + ' 笔，已显示前 200 笔</td></tr>';
+    el('tb-unf').innerHTML = h;
+  }
+
+  // ---------- 客户历史成交价（型号不做合并，最低价 = 当前筛选结果的最小值） ----------
+  function histPrice(r){
+    var v = r['成交单价'];
+    if (v === null || v === undefined || v === '') return null;
+    var n = parseFloat(v);
+    return isNaN(n) ? null : n;
+  }
+  function fillHistCust(){
+    var sel = el('hi-cust');
+    if (!sel || sel.getAttribute('data-filled') === '1') return;
+    var seen = {}, h = '<option value="">全部客户</option>';
+    DATA.hist.forEach(function(r){
+      var c = String(r['客户'] || '');
+      if (c && !seen[c]) { seen[c] = 1; h += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }
+    });
+    sel.innerHTML = h;
+    sel.setAttribute('data-filled', '1');
+  }
+  function renderHist(){
+    if (!el('hi-cust')) return;
+    fillHistCust();
+    var c = el('hi-cust').value;
+    var kw = String(el('hi-kw').value || '').trim().toLowerCase();
+    var excl = el('hi-excl').checked;
+    var rs = DATA.hist.filter(function(r){
+      if (c && String(r['客户'] || '') !== c) return false;
+      if (kw && String(r['原文型号'] || '').toLowerCase().indexOf(kw) === -1) return false;
+      if (excl && String(r['组合套装'] || '') === '是') return false;
+      return true;
+    });
+    var ps = [];
+    rs.forEach(function(r){ var p = histPrice(r); if (p !== null) ps.push(p); });
+    var lo = ps.length ? Math.min.apply(null, ps) : null;
+    var hi = ps.length ? Math.max.apply(null, ps) : null;
+    var dated = rs.filter(function(r){ return !!r['成交日期']; })
+                  .sort(function(a,b){ return String(a['成交日期']).localeCompare(String(b['成交日期'])); });
+    var last = dated.length ? dated[dated.length-1] : null;
+    var stds = [];
+    rs.forEach(function(r){
+      var v = r['官方标准价'];
+      if (v !== null && v !== undefined && v !== '') { var n = parseFloat(v); if (!isNaN(n)) stds.push(n); }
+    });
+    var std = stds.length ? stds[0] : null;
+    var dev = (lo !== null && std) ? ((lo - std) / std * 100) : null;
+    var cards = [
+      ['匹配行数', rs.length + ' 笔', ''],
+      ['历史最低价', lo === null ? '—' : money(lo), '当前筛选结果'],
+      ['历史最高价', hi === null ? '—' : money(hi), ''],
+      ['最近一次成交', last ? money(histPrice(last)) : '—', dstr(last ? last['成交日期'] : '')],
+      ['与标准价偏差', dev === null ? '—' : ((dev > 0 ? '+' : '') + dev.toFixed(1) + '%'), std ? '标准价 ' + money(std) : '官方未定价']
+    ];
+    el('hi-cards').innerHTML = cards.map(function(x){
+      return '<div class="kpi"><div class="lb">' + esc(x[0]) + '</div><div class="vl">' + esc(x[1]) + '</div><div class="ex">' + esc(x[2]) + '</div></div>';
+    }).join('');
+    var allDates = DATA.hist.map(function(r){ return dstr(r['成交日期']); }).filter(Boolean).sort();
+    var asOf = allDates.length ? allDates[allDates.length-1] : '—';
+    var srcs = {};
+    DATA.hist.forEach(function(r){ if (r['来源文件']) srcs[String(r['来源文件'])] = 1; });
+    var src = Object.keys(srcs).sort().pop() || '—';
+    el('hi-box').innerHTML = (c || kw)
+      ? '当前范围：<b>' + esc(c || '全部客户') + '</b> × 关键词「<b>' + esc(kw || '不限') + '</b>」，共 <b>' + rs.length + '</b> 笔，历史最低价 <b>' + (lo === null ? '—' : money(lo)) + '</b>。同一产品的不同写法靠关键词圈定，数据未做任何合并。'
+      : '选客户 + 输关键词，最低价 = 当前筛选结果的最小值；同一产品不同写法靠关键词自己圈，不预先合并。';
+    el('hi-box').innerHTML += '<div style="font-size:11px;color:var(--t3);margin-top:6px">数据源：CRM「客户历史成交价」表，更新至 ' + esc(asOf) + '，共 ' + DATA.hist.length + ' 行；源文件 ' + esc(src) + '</div>';
+    var sorted = rs.slice().sort(function(a,b){
+      return String(a['客户'] || '').localeCompare(String(b['客户'] || '')) ||
+             String(a['成交日期'] || '').localeCompare(String(b['成交日期'] || ''));
+    });
+    var h = '';
+    sorted.slice(0, 200).forEach(function(r){
+      var p = histPrice(r);
+      var isLow = (p !== null && lo !== null && Math.abs(p - lo) < 0.005);
+      var pack = parseFloat(r['每箱数量']) || 1;
+      var code = [String(r['PO'] || '').trim(), String(r['PI'] || '').trim()].filter(Boolean).join(' / ');
+      var rstd = r['官方标准价'];
+      var note = (isLow ? '<span class="tag warn">最低</span> ' : '') +
+                 (pack > 1 ? '<span class="tag">*' + pack + ' 折算单件</span> ' : '') +
+                 (String(r['组合套装'] || '') === '是' ? '<span class="tag">套装</span>' : '');
+      h += '<tr' + (isLow ? ' style="background:#FFF4DC"' : '') + '>' +
+           '<td>' + esc(r['客户']) + '</td><td>' + esc(r['原文型号']) + '</td>' +
+           '<td>' + esc(dstr(r['成交日期'])) + '</td><td><b>' + (p === null ? '—' : money(p)) + '</b></td>' +
+           '<td>' + esc(r['数量'] === undefined || r['数量'] === null ? '' : r['数量']) + '</td>' +
+           '<td>' + esc(code || '—') + '</td>' +
+           '<td>' + (rstd ? money(rstd) : '—') + '</td><td>' + note + '</td></tr>';
+    });
+    if (!h) h = '<tr><td colspan="8" class="empty">没有匹配的记录，换个更短的关键词试试</td></tr>';
+    if (sorted.length > 200) h += '<tr><td colspan="8" class="empty">共 ' + sorted.length + ' 笔，已显示前 200 笔</td></tr>';
+    el('tb-hist').innerHTML = h;
+  }
+
+  // ---------- 产品基准报价 / 箱规（读通用报价表，页面只读） ----------
+  var BQ_ZH = {
+    '电池':'battery', '背带':'strap', '桨':'propeller', '螺旋桨':'propeller',
+    '充电':'charging', '管家':'hub', '遥控':'rc plus', '云台':'gimbal',
+    '喊话':'speaker', '扬声器':'speaker', '探照':'spotlight', '照明':'spotlight',
+    '基站':'station', '中继':'relay', '飞机':'drone', '机身':'drone',
+    '套装':'kit', '配件包':'accessory kit', '配件':'accessory',
+    '图传':'transmission', '天线':'antenna', '保护罩':'cover',
+    '电池箱':'battery station', '电池站':'battery station'
+  };
+  function bqTerms(kw){
+    var t = kw ? [kw] : [];
+    Object.keys(BQ_ZH).forEach(function(zh){ if (kw && kw.indexOf(zh) !== -1) t.push(BQ_ZH[zh]); });
+    return t;
+  }
+  function bqPrice(r){
+    var v = r['常规售价'];
+    if (v === null || v === undefined || v === '') return null;
+    var n = parseFloat(v);
+    return isNaN(n) ? null : n;
+  }
+  function renderBase(){
+    if (!el('bq-kw')) return;
+    var kw = String(el('bq-kw').value || '').trim().toLowerCase();
+    var cat = el('bq-cat').value;
+    var missOnly = el('bq-miss').checked;
+    var terms = bqTerms(kw);
+    var all = DATA.base || [];
+    var rs = all.filter(function(r){
+      if (cat && String(r['产品类别'] || '') !== cat) return false;
+      if (missOnly && bqPrice(r) !== null) return false;
+      if (!terms.length) return true;
+      var blob = [r['产品名'], r['SKU'], r['EAN'], r['产品类别']].map(function(x){ return String(x || '').toLowerCase(); }).join(' ');
+      return terms.some(function(t){ return blob.indexOf(t) !== -1; });
+    });
+    var priced = all.filter(function(r){ return bqPrice(r) !== null; }).length;
+    var unpriced = all.length - priced;
+    var cartoned = all.filter(function(r){ var n = parseFloat(r['MOQ']); return !isNaN(n) && n > 1; }).length;
+    var cards = [
+      ['产品总数', all.length + ' 个', '含腾讯文档未收录的历史补充'],
+      ['已有基准价', priced + ' 个', '腾讯文档 D 列'],
+      ['官方未定价', unpriced + ' 个', unpriced ? '需补价' : '已补齐'],
+      ['每箱 > 1 件', cartoned + ' 个', '按箱规订货的型号']
+    ];
+    el('bq-cards').innerHTML = cards.map(function(x){
+      return '<div class="kpi"><div class="lb">' + esc(x[0]) + '</div><div class="vl">' + esc(x[1]) + '</div><div class="ex">' + esc(x[2]) + '</div></div>';
+    }).join('');
+    var dates = all.map(function(r){ return dstr(r['更新日期']); }).filter(Boolean).sort();
+    var asOf = dates.length ? dates[dates.length - 1] : '—';
+    el('bq-box').innerHTML = '当前筛选 <b>' + rs.length + '</b> 个产品'
+      + (kw ? '，关键词「<b>' + esc(kw) + '</b>」' : '')
+      + (cat ? '，类别 <b>' + esc(cat) + '</b>' : '')
+      + '。数据源：腾讯文档《Drones报价表总表》，表内更新至 <b>' + esc(asOf) + '</b>，共 ' + all.length + ' 条。';
+    el('bq-box').innerHTML += '<div style="font-size:11px;color:var(--t3);margin-top:6px">基准价与每箱数量以腾讯文档为准；SKU / EAN / 类别由 <code>quote-sync</code> 同步；最低售价按规则未收录。</div>';
+    var sorted = rs.slice().sort(function(a,b){
+      var ca = String(a['产品类别'] || ''), cb = String(b['产品类别'] || '');
+      if (ca !== cb) return ca === '飞机' ? -1 : (cb === '飞机' ? 1 : ca.localeCompare(cb));
+      return String(a['产品名'] || '').localeCompare(String(b['产品名'] || ''));
+    });
+    var h = '';
+    sorted.forEach(function(r){
+      var p = bqPrice(r);
+      var src = String(r['数据来源'] || '');
+      var srcShort = src.indexOf('腾讯') !== -1 ? '腾讯文档总表' : (src.indexOf('CRM') !== -1 ? 'CRM 历史补充' : (src || '—'));
+      var note = '';
+      if (p === null) note += '<span class="tag warn">官方未定价</span> ';
+      if (String(r['备注'] || '')) note += '<span class="tag">' + esc(r['备注']) + '</span>';
+      var carton = r['MOQ'];
+      h += '<tr' + (p === null ? ' style="background:#FFF4DC"' : '') + '>'
+         + '<td><b>' + esc(r['产品名']) + '</b></td>'
+         + '<td>' + esc(r['SKU'] || '—') + '</td>'
+         + '<td>' + esc(r['EAN'] || '—') + '</td>'
+         + '<td>' + esc(r['产品类别'] || '—') + '</td>'
+         + '<td><b>' + (p === null ? '—' : money(p)) + '</b></td>'
+         + '<td>' + esc(carton === undefined || carton === null ? '—' : carton) + '</td>'
+         + '<td>' + esc(srcShort) + '</td>'
+         + '<td>' + (note || '—') + '</td></tr>';
+    });
+    if (!h) h = '<tr><td colspan="8" class="empty">没有匹配的产品，换个更短的关键词试试</td></tr>';
+    el('tb-base').innerHTML = h;
+  }
+
+  // ---------- 小勾助手（混合方案：本地秒回 + 资料库问答信箱） ----------
+  var ASK_DB = 'b2G9Di3TqZTOpUwAcv2mU0';
+  var AG_SESSION = 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+  var AG_STOP = ['有没有','是否','在不在','库里','收录','多少','钱','价格','报价','基准价','箱规','一箱','每箱','几个','我们','请问','帮我','查一下','查查','这个','那个','的','吗','呢','啊','？','?','，',',','、',' ','大约','大概','一下'];
+  var agEphemeral = [], agRows = [], agTimer = null, agOnUpdatedBound = false;
+
+  function agNow(){
+    var d = new Date(Date.now() + 8 * 3600 * 1000);
+    return d.toISOString().slice(0, 16).replace('T', ' ');
+  }
+  function agTokens(q){
+    var s = String(q || ''), t = [];
+    AG_STOP.forEach(function(w){ s = s.split(w).join(' '); });
+    (s.match(/[A-Za-z0-9][A-Za-z0-9\-\.\/]*/g) || []).forEach(function(x){ if (x.length >= 2) t.push(x); });
+    Object.keys(BQ_ZH).forEach(function(zh){ if (String(q).indexOf(zh) !== -1) t.push(zh); });
+    return t.filter(function(v, i, a){ return a.indexOf(v) === i; });
+  }
+  function agFind(q){
+    var toks = agTokens(q), out = [];
+    if (!toks.length) return out;
+    var groups = toks.map(function(t){
+      var g = [t.toLowerCase()];
+      if (BQ_ZH[t]) g.push(BQ_ZH[t]);
+      return g;
+    });
+    (DATA.base || []).forEach(function(r){
+      var blob = [r['产品名'], r['SKU'], r['EAN'], r['产品类别']].map(function(x){ return String(x || '').toLowerCase(); }).join(' ');
+      if (groups.every(function(g){ return g.some(function(w){ return blob.indexOf(w) !== -1; }); })) out.push(r);
+    });
+    return out;
+  }
+  function agHistLow(q){
+    var toks = agTokens(q), ps = [], n = 0;
+    (DATA.hist || []).forEach(function(r){
+      var m = String(r['原文型号'] || '').toLowerCase();
+      if (!toks.length || !toks.some(function(t){ return m.indexOf(t.toLowerCase()) !== -1; })) return;
+      if (String(r['组合套装'] || '') === '是') return;
+      var v = parseFloat(r['成交单价']);
+      if (!isNaN(v)) { ps.push(v); n++; }
+    });
+    return { low: ps.length ? Math.min.apply(null, ps) : null, n: n };
+  }
+  function agAnswer(q){
+    if (/新增|添加|新产品|录进|录入|写回|加一个产品|新报价/.test(q)) {
+      agOpenForm();
+      return { kind: 'sys', text: '已打开「新增产品 / 报价」表单。填完提交后，小勾会给出腾讯文档写入预览，你明确回复「写」才会真正写入。' };
+    }
+    var isHist = /之前|历史|最低|卖过|成交|老价格|上次/.test(q);
+    var isExist = /有没有|是否|在不在|库里|收录|查得到/.test(q);
+    var isPrice = /多少钱|价格|报价|基准价|箱规|一箱|每箱|sku|ean|规格/i.test(q);
+    if (!(isHist || isExist || isPrice)) return null;   // 需要推理 → 交给小勾
+    if (isHist) {
+      var h = agHistLow(q);
+      if (h.n) return { kind: 'ai', text: '本地查到 ' + h.n + ' 笔匹配的成交记录，历史最低价 ' + money(h.low)
+        + '。这是按当前关键词圈定的结果，未做型号合并；客户问「为什么没按之前价格」时可看「历史成交价」tab 的完整时间线。' };
+      return null;
+    }
+    var rs = agFind(q);
+    if (!rs.length) return { kind: 'sys', text: '在 61 条产品基准表里没找到匹配项。已把问题转给小勾，让他查库存表 / 订单表再回答。', escalate: true };
+    var lines = [], lim = Math.min(rs.length, 6);
+    for (var i = 0; i < lim; i++) {
+      var r = rs[i], p = parseFloat(r['常规售价']);
+      lines.push('· ' + String(r['产品名']) + '\n  基准价 ' + (isNaN(p) ? '官方未定价（需补价）' : money(p))
+        + ' ｜ 每箱 ' + (r['MOQ'] === undefined || r['MOQ'] === null ? '—' : r['MOQ'])
+        + ' ｜ SKU ' + (r['SKU'] || '—') + ' ｜ ' + (r['产品类别'] || '—'));
+    }
+    var head = (isExist ? '库里有 ' + rs.length + ' 个匹配产品' : '查到 ' + rs.length + ' 个产品') + '：\n';
+    if (rs.length > lim) head += '（只列前 ' + lim + ' 个，关键词写具体些可缩小范围）\n';
+    return { kind: 'ai', text: head + lines.join('\n') + '\n\n数据源：腾讯文档《Drones报价表总表》，最低售价按规则未收录。' };
+  }
+  function agRender(){
+    var box = document.getElementById('ag-msgs');
+    if (!box) return;
+    var top = box.scrollTop, items = [];
+    agRows.forEach(function(r){
+      var q = String(r['问题'] || ''), t = String(r['提问时间'] || '');
+      if (q) items.push({ ts: t, who: 'me', text: q });
+      var a = String(r['答案'] || '');
+      if (a) items.push({ ts: String(r['处理时间'] || t), who: 'ai', text: '小勾：' + a });
+      else {
+        var st = String(r['状态'] || '');
+        var hint = st === '待回答' ? '已入库，等小勾上线处理；想立刻要答案，直接在 WorkBuddy 对话里问。'
+          : (st === '待确认' ? '新增产品申请已提交，等小勾给写入预览；你确认后才会写腾讯文档。'
+          : (st === '已拒绝' ? '这条申请未批准写入。' : '处理中…'));
+        items.push({ ts: t, who: 'sys', text: hint });
+      }
+    });
+    agEphemeral.forEach(function(x){ items.push(x); });
+    items.sort(function(a, b){ return String(a.ts || '').localeCompare(String(b.ts || '')); });
+    items = items.slice(-40);
+    if (!items.length) items = [{ ts: '', who: 'sys', text: '你好，我是小勾。查价 / 箱规 / 有没有 / 历史最低价当场秒回；配件通用性、产品介绍这类需要判断的问题会写进问答表，等小勾上线处理。想立刻得到答案，直接在 WorkBuddy 对话里问我。' }];
+    box.innerHTML = items.map(function(x){
+      return '<div class="ag-msg ag-' + x.who + '" data-sp-bindable="database" data-sp-database-id="b2G9Di3TqZTOpUwAcv2mU0">' + esc(x.text)
+        + (x.ts ? '<span class="ag-ts">' + esc(x.ts) + '</span>' : '') + '</div>';
+    }).join('');
+    box.scrollTop = top;
+    setTimeout(function(){ box.scrollTop = box.scrollHeight; }, 0);
+  }
+  function agLoad(){
+    if (!hasDb()) return;
+    loadAll('ask', function(rows){ agRows = rows; agRender(); });
+  }
+  function agOpenForm(){
+    var f = document.getElementById('ag-form'), q = document.getElementById('ag-quick');
+    if (f) f.className = 'on';
+    if (q) q.style.display = 'none';
+  }
+  function agCloseForm(){
+    var f = document.getElementById('ag-form'), q = document.getElementById('ag-quick');
+    if (f) f.className = '';
+    if (q) q.style.display = 'flex';
+  }
+  var AG_NODB_HINT = '\u26a0 没写进「小勾问答」表：当前入口没有连上 CRM 资料库。\n'
+    + '公开分享链接（workbuddy.link/p/...）通常是只读的，请改用资料库页面本体打开：\n'
+    + 'https://www.workbuddy.cn/space/d/FVAzA8R1MEbu9tokIyI5cc\n'
+    + '或者直接把问题发到 WorkBuddy 对话里给小勾，我会当场回答。';
+
+  function agVerifyWrite(q, okText, note){
+    // 写后回读：addRecord 在分享页可能返回成功却不落库，必须回查真实记录
+    return db.query({ databaseId: 'b2G9Di3TqZTOpUwAcv2mU0', pageSize: 200 }).then(function(res){
+      var rows = (res && res.results) || [];
+      var found = rows.some(function(r){
+        var p = r.properties || r;
+        return String(p['会话'] || '') === AG_SESSION && String(p['问题'] || '') === q;
+      });
+      if (!found) {
+        agEphemeral.push({ ts: agNow(), who: 'sys', text: AG_NODB_HINT });
+        agRender(); return false;
+      }
+      if (note) agEphemeral.push({ ts: agNow(), who: 'sys', text: note });
+      agEphemeral.push({ ts: agNow(), who: 'sys', text: okText });
+      agRender(); agLoad(); return true;
+    });
+  }
+
+  function agEscalate(q, note){
+    if (!hasDb()) {
+      agEphemeral.push({ ts: agNow(), who: 'sys', text: AG_NODB_HINT });
+      agRender(); return;
+    }
+    var props = { '会话': { text: AG_SESSION }, '类型': { text: '问答' }, '问题': { text: q },
+                  '状态': { text: '待回答' }, '答案': { text: '' }, '提问时间': { text: agNow() } };
+    db.addRecord({ databaseId: 'b2G9Di3TqZTOpUwAcv2mU0', properties: props }).then(function(){
+      return agVerifyWrite(q,
+        '已提交给小勾（已入库）。小勾上线处理后答案会自动出现在这里；也可以直接在 WorkBuddy 对话里问我，立刻答。',
+        note);
+    }).catch(function(e){
+      agEphemeral.push({ ts: agNow(), who: 'sys', text: '提交失败：' + String(e) + '\n' + AG_NODB_HINT });
+      agRender();
+    });
+  }
+  function agSubmit(q){
+    q = String(q || '').trim();
+    if (!q) return;
+    agEphemeral.push({ ts: agNow(), who: 'me', text: q });
+    agRender();
+    if (!(DATA.base || []).length && !/新增|添加|新产品/.test(q)) {
+      agEphemeral.push({ ts: agNow(), who: 'sys', text: '数据还在加载，稍等两秒再问一次；或直接把问题转给小勾。' });
+      agEscalate(q); agRender(); return;
+    }
+    var ans = agAnswer(q);
+    if (ans && ans.text) {
+      agEphemeral.push({ ts: agNow(), who: ans.kind, text: ans.text });
+      agRender();
+      if (ans.escalate) agEscalate(q);
+      return;
+    }
+    agEscalate(q);
+  }
+  function agFormSubmit(e){
+    e.preventDefault();
+    var name = String(document.getElementById('ag-f-name').value || '').trim();
+    var price = parseFloat(document.getElementById('ag-f-price').value);
+    if (!name || isNaN(price)) { alert('请填产品名和基准价'); return; }
+    if (!hasDb()) { alert('请在资料库中打开本页再提交'); return; }
+    var props = {
+      '会话': { text: AG_SESSION }, '类型': { text: '新增产品' },
+      '问题': { text: '新增产品：' + name }, '状态': { text: '待确认' },
+      '答案': { text: '' }, '提问时间': { text: agNow() },
+      '产品名': { text: name },
+      'SKU': { text: String(document.getElementById('ag-f-sku').value || '').trim() },
+      'EAN': { text: String(document.getElementById('ag-f-ean').value || '').trim() },
+      '产品类别': { text: document.getElementById('ag-f-cat').value },
+      '基准价': { currency: price },
+      '每箱数量': { number: parseInt(document.getElementById('ag-f-carton').value, 10) || 1 },
+      '备注': { text: String(document.getElementById('ag-f-note').value || '').trim() }
+    };
+    db.addRecord({ databaseId: 'b2G9Di3TqZTOpUwAcv2mU0', properties: props }).then(function(){
+      agEphemeral.push({ ts: agNow(), who: 'me', text: '新增产品申请：' + name + ' ｜ ' + money(price) });
+      return agVerifyWrite('新增产品：' + name,
+        '申请已提交（已入库）。小勾会给出腾讯文档写入预览，你明确回复「写」后才会真正写入。', null);
+    }).then(function(ok){
+      if (ok) { agCloseForm(); document.getElementById('ag-form').reset(); }
+    }).catch(function(err){
+      agEphemeral.push({ ts: agNow(), who: 'sys', text: '提交失败：' + String(err) + '\n' + AG_NODB_HINT });
+      agRender();
+    });
+  }
+  function agInit(){
+    var fab = document.getElementById('ag-fab'), panel = document.getElementById('ag-panel');
+    if (!fab || !panel) return;
+    fab.onclick = function(){ panel.className = panel.className.indexOf('on') === -1 ? 'on' : ''; agLoad(); };
+    document.getElementById('ag-close').onclick = function(){ panel.className = ''; };
+    document.getElementById('ag-send').onclick = function(){
+      agSubmit(document.getElementById('ag-input').value); document.getElementById('ag-input').value = '';
+    };
+    document.getElementById('ag-input').onkeydown = function(e){ if (e.key === 'Enter') { e.preventDefault(); document.getElementById('ag-send').click(); } };
+    var qs = document.querySelectorAll('#ag-quick button[data-q]');
+    for (var i = 0; i < qs.length; i++) qs[i].onclick = function(){ agSubmit(this.getAttribute('data-q')); };
+    document.getElementById('ag-new').onclick = agOpenForm;
+    document.getElementById('ag-f-cancel').onclick = agCloseForm;
+    document.getElementById('ag-form').onsubmit = agFormSubmit;
+    agLoad();
+    if (!agOnUpdatedBound && db && typeof db.onUpdated === 'function') {
+      agOnUpdatedBound = true;
+      db.onUpdated(function(payload){
+        var ids = (payload && payload.databaseIds) || [];
+        if (ids.indexOf(ASK_DB) === -1) return;
+        if (agTimer) clearTimeout(agTimer);
+        agTimer = setTimeout(agLoad, 300);
+      });
+    }
+  }
+  agInit();
+
+  // ---------- forms ----------
+  var CACHE_KEY = 'crm_form_cache_v1';
+  function loadCache(){
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch(e){ return {}; }
+  }
+  function saveCache(){
+    var data = {};
+    var ins = document.querySelectorAll('[data-cache]');
+    for (var i = 0; i < ins.length; i++){
+      var n = ins[i].getAttribute('name');
+      if (n && ins[i].value) data[ins[i].form.id + ':' + n] = ins[i].value;
+    }
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch(e){}
+  }
+  function restoreCache(){
+    var data = loadCache();
+    var ins = document.querySelectorAll('[data-cache]');
+    for (var i = 0; i < ins.length; i++){
+      var k = ins[i].form.id + ':' + ins[i].getAttribute('name');
+      if (data[k] && !ins[i].value) ins[i].value = data[k];
+    }
+  }
+  function clearCache(formId){
+    var data = loadCache();
+    Object.keys(data).forEach(function(k){ if (k.indexOf(formId + ':') === 0) delete data[k]; });
+    try {
+      if (!Object.keys(data).length) { localStorage.removeItem(CACHE_KEY); }
+      else { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); }
+    } catch(e){}
+  }
+  var timer = null;
+  document.addEventListener('input', function(){ if (timer) clearTimeout(timer); timer = setTimeout(saveCache, 300); });
+  document.addEventListener('change', function(){ if (timer) clearTimeout(timer); timer = setTimeout(saveCache, 300); });
+
+  function addTo(formId, props){
+    if (formId === 'f-order') { return db.addRecord({ databaseId: 'pmbpu6H9ZTEOasM7J80G2C', properties: props }); }
+    if (formId === 'f-pay')   { return db.addRecord({ databaseId: 'TeGqPobi3s1st7GoF3PeBY', properties: props }); }
+    if (formId === 'f-inv')   { return db.addRecord({ databaseId: 'MBjGrKW7bzSzgA8xtPrtN9', properties: props }); }
+    if (formId === 'f-prc')   { return db.addRecord({ databaseId: 'H12PKOWDKYUftu2Nn8DT6M', properties: props }); }
+    if (formId === 'f-ctc')   { return db.addRecord({ databaseId: 'CLOP7O2vBoAjIy7yprrSsE', properties: props }); }
+    return Promise.reject(new Error('unknown form'));
+  }
+
+  function bindForm(id, build, msgId, after){
+    var f = el(id);
+    if (!f) return;
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = f.querySelector('button[type=submit]');
+      var m = el(msgId);
+      if (!hasDb()){ m.className = 'msg err'; m.textContent = '当前环境不支持数据写入，请在资料库中打开本页'; return; }
+      var props;
+      try { props = build(f); } catch(err){ m.className = 'msg err'; m.textContent = '表单填写有误：' + err.message; return; }
+      if (btn){ btn.disabled = true; btn.textContent = '提交中...'; }
+      addTo(id, props).then(function(){
+        m.className = 'msg ok'; m.textContent = '已保存，数据表已更新';
+        f.reset(); clearCache(id); refresh(after);
+      }).catch(function(err){
+        console.error('[database] addRecord failed:', err);
+        m.className = 'msg err'; m.textContent = '保存失败，请检查字段后重试';
+      }).finally(function(){
+        if (btn){ btn.disabled = false; btn.textContent = btn.getAttribute('data-txt') || '提交'; }
+      });
+    });
+    var b = f.querySelector('button[type=submit]');
+    if (b) b.setAttribute('data-txt', b.textContent);
+  }
+
+  function v(f, n){ var e = f.querySelector('[name=' + n + ']'); return e ? e.value : ''; }
+  function pv(f, n, t){
+    var e = f.querySelector('[name=' + n + ']');
+    var val = e ? e.value : '';
+    var o = {};
+    if (t === 'number'){ o.number = val === '' ? 0 : parseFloat(val); }
+    else if (t === 'currency'){ o.currency = val === '' ? 0 : parseFloat(val); }
+    else if (t === 'select'){ if (val) o.select = val; }
+    else if (t === 'date'){ if (val) o.date = val; }
+    else { if (val) o.text = val; }
+    return o;
+  }
+
+  function fillCustSel(sel, placeholder){
+    if (!sel) return;
+    var keep = sel.value, seen = {};
+    var h = '<option value="">' + placeholder + '</option>';
+    (OPT['客户名称'] || []).forEach(function(o){ if (!seen[o.text]){ seen[o.text] = 1; h += '<option value="' + escapeHtml(o.text) + '">' + escapeHtml(o.text) + '</option>'; } });
+    DATA.cust.forEach(function(r){ var t = r['客户名称']; if (t && !seen[t]){ seen[t] = 1; h += '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>'; } });
+    sel.innerHTML = h;
+    sel.value = keep;
+  }
+
+  function fillFollowCust(){
+    var custSel = document.querySelector('#f-follow [name=cust]');
+    if (!custSel) return;
+    var keep = custSel.value;
+    var cs = '<option value="">请选择客户</option>';
+    DATA.cust.forEach(function(r){ if (r['客户名称']) cs += '<option value="' + escapeHtml(r['客户名称']) + '">' + escapeHtml(r['客户名称']) + '</option>'; });
+    custSel.innerHTML = cs;
+    custSel.value = keep;
+  }
+
+  function renderSync(){
+    var rows = DATA.sync || [];
+    el('sync-cnt').textContent = rows.length ? ('共 ' + rows.length + ' 次') : '';
+    if (!rows.length){
+      el('sync-status').innerHTML = '<span class="empty">还没有同步记录</span>';
+      el('tb-sync').innerHTML = '<tr><td colspan="8" class="empty">暂无记录</td></tr>';
+      el('sync-when').textContent = '';
+      return;
+    }
+    var last = rows[0], _best = '';
+    rows.forEach(function(r){ var v = String(r['同步时间'] || ''); if (v && v > _best){ _best = v; last = r; } });
+    var whenTxt = _best || dstr(last['同步日期']);
+    el('sync-when').textContent = whenTxt;
+    var _hs = document.getElementById('hdr-sync');
+    if (_hs) _hs.textContent = '数据更新于 ' + whenTxt;
+    var chips = [
+      ['订单', String(last['订单新增'] || 0) + ' 新增 / ' + String(last['订单更新'] || 0) + ' 更新'],
+      ['回款', String(last['回款新增'] || 0) + ' 新增'],
+      ['库存快照', String(last['库存快照'] || 0) + ' 条'],
+      ['报价', String(last['报价更新'] || 0) + ' 变动']
+    ];
+    var h = '<div class="kpis">';
+    for (var i = 0; i < chips.length; i++){
+      h += '<div class="kpi"><div class="lb">' + escapeHtml(chips[i][0]) + '</div><div class="vl">' + escapeHtml(chips[i][1]) + '</div></div>';
+    }
+    h += '</div>';
+    var way = last['执行方式'] ? '<div class="note" style="margin-top:8px">方式：' + escapeHtml(last['执行方式']) + (last['源文件'] ? ' ｜ 源文件：' + escapeHtml(last['源文件']) : '') + '</div>' : '';
+    var sum = last['差异摘要'] ? '<div class="note" style="margin-top:6px">' + escapeHtml(last['差异摘要']) + '</div>' : '';
+    var note = last['备注'] ? '<div class="note" style="margin-top:6px">' + escapeHtml(last['备注']) + '</div>' : '';
+    el('sync-status').innerHTML = h + way + sum + note;
+
+    var b = '';
+    for (var j = 0; j < rows.length; j++){
+      var r = rows[j];
+      b += '<tr>' +
+        '<td>' + escapeHtml(dstr(r['同步日期'])) + '</td>' +
+        '<td>' + escapeHtml(r['源文件'] || '—') + '</td>' +
+        '<td>' + escapeHtml(String(r['订单新增'] || 0)) + ' / ' + escapeHtml(String(r['订单更新'] || 0)) + '</td>' +
+        '<td>' + escapeHtml(String(r['回款新增'] || 0)) + '</td>' +
+        '<td>' + escapeHtml(String(r['库存快照'] || 0)) + '</td>' +
+        '<td>' + escapeHtml(String(r['报价更新'] || 0)) + '</td>' +
+        '<td>' + escapeHtml(r['执行方式'] || '—') + '</td>' +
+        '<td>' + escapeHtml(r['差异摘要'] || '') + '</td>' +
+      '</tr>';
+    }
+    el('tb-sync').innerHTML = b;
+  }
+
+  // ---------- 邮件模板（库存同步 / 追款，共用一套逻辑） ----------
+  var TPL_DB = 'vMQAYp289t0314apSGjTqc';
+  var TPL_CFGS = [
+    { name: '库存同步邮件', subjId: 'tpl-subject', bodyId: 'tpl-body',
+      copyBtnId: 'btn-copy-email', saveBtnId: 'btn-save-email', msgId: 'email-msg' },
+    { name: '追款邮件', subjId: 'osd-tpl-subject', bodyId: 'osd-tpl-body',
+      copyBtnId: 'btn-copy-osd-email', saveBtnId: 'btn-save-osd-email', msgId: 'osd-email-msg' }
+  ];
+
+  function findTpl(name){
+    // 按模板名称定位记录；库存同步邮件找不到时退回第一条（兼容历史数据），
+    // 避免记录顺序漂移导致读到旧版。
+    var arr = DATA.tpl || [];
+    if (!arr.length) return {};
+    for (var i = 0; i < arr.length; i++){ if (arr[i]['模板名称'] === name) return arr[i]; }
+    return name === '库存同步邮件' ? arr[0] : {};
+  }
+
+  function renderMailTpls(){
+    TPL_CFGS.forEach(function(c){
+      var t = findTpl(c.name);
+      var s = el(c.subjId), b = el(c.bodyId);
+      if (s && !s.dataset.dirty) s.value = t['邮件主题'] || '';
+      if (b && !b.dataset.dirty) b.value = t['邮件正文'] || '';
+    });
+  }
+  function renderEmailTemplate(){ renderMailTpls(); }
+
+  function bindMailTpls(){
+    TPL_CFGS.forEach(function(c){
+      var subjEl = el(c.subjId), bodyEl = el(c.bodyId);
+      var copyBtn = el(c.copyBtnId), saveBtn = el(c.saveBtnId), msg = el(c.msgId);
+      if (!subjEl || !bodyEl) return;
+
+      function tip(txt, cls){ if (msg){ msg.className = 'msg ' + (cls||''); msg.textContent = txt; setTimeout(function(){ msg.textContent = ''; }, 6000); } }
+      function markDirty(){ subjEl.dataset.dirty = '1'; bodyEl.dataset.dirty = '1'; }
+      subjEl.addEventListener('input', markDirty);
+      bodyEl.addEventListener('input', markDirty);
+
+      if (copyBtn) copyBtn.addEventListener('click', function(){
+        var text = (subjEl.value ? 'Subject: ' + subjEl.value + '\n\n' : '') + bodyEl.value;
+        var done = function(){ tip('已复制邮件内容（主题+正文），粘贴到邮箱即可', 'ok'); };
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done, function(){ tip('复制失败，请手动选择', 'err'); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch(e){ tip('复制失败，请手动选择', 'err'); }
+          document.body.removeChild(ta);
+        }
+      });
+
+      if (saveBtn) saveBtn.addEventListener('click', function(){
+        if (!hasDb()){ tip('请在资料库中打开本页以保存', 'err'); return; }
+        var t = findTpl(c.name);
+        var rid = recId(t);
+        var props = { '邮件主题': { text: subjEl.value }, '邮件正文': { text: bodyEl.value } };
+        saveBtn.disabled = true;
+        var p;
+        if (rid){
+          p = db.updateRecord({ databaseId: TPL_DB, recordId: rid, properties: props });
+        } else {
+          props['模板名称'] = { text: c.name };
+          p = db.addRecord({ databaseId: TPL_DB, properties: props });
+        }
+        p.then(function(){
+          subjEl.dataset.dirty = ''; bodyEl.dataset.dirty = '';
+          if (rid){ t['邮件主题'] = subjEl.value; t['邮件正文'] = bodyEl.value; }
+          tip('模板已保存', 'ok');
+          // 新增的记录落库后回读一次，保证下次保存走更新而不是再建一条
+          if (!rid){ loadAll('tpl', function(rows){ DATA.tpl = rows; renderMailTpls(); }); }
+        }).catch(function(err){
+          console.error('[database] save template failed:', err);
+          tip('保存失败，请重试', 'err');
+        }).finally(function(){ saveBtn.disabled = false; });
+      });
+    });
+  }
+  function bindEmailTemplate(){ bindMailTpls(); }
+
+
+  function bindCopy(){
+    var btn = el('btn-copy-cmd');
+    var tip = el('copy-tip');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      var cmd = '请同步这份后端同事的报表到我的销售 CRM：\n\n1. 先跑一遍 dry-run，只把差异列出来给我看，不要直接写数据\n2. 重点标出：新增订单、回款变化、库存增减、新客户\n3. 我确认后你再写入，并把结果记到同步日志里\n\n报表文件我附在下面：';
+      var done = function(){ tip.textContent = '已复制，粘贴到对话里并附上报表文件即可'; setTimeout(function(){ tip.textContent = ''; }, 6000); };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(cmd).then(done, function(){ tip.textContent = '复制失败，请手动选择'; });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = cmd;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){ tip.textContent = '复制失败，请手动选择'; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  function initForms(){
+    fillSelect(document.querySelector('#f-order [name=cust]'), '关联客户', '请选择客户');
+    fillSelect(document.querySelector('#f-order [name=status]'), '订单状态', '请选择状态');
+    fillSelect(document.querySelector('#f-order [name=paystatus]'), '回款状态', '请选择状态');
+    fillSelect(document.querySelector('#f-pay [name=cust]'), '客户', '请选择客户');
+    fillSelect(document.querySelector('#f-pay [name=way]'), '回款方式', '请选择方式');
+    fillSelect(document.querySelector('#f-pay [name=status]'), '状态', '请选择状态');
+    fillSelect(document.querySelector('#f-inv [name=wh]'), '仓库', '请选择仓库');
+    fillSelect(document.querySelector('#f-inv [name=status]'), '库存状态', '请选择状态');
+    fillSelect(document.querySelector('#f-prc [name=cust]'), '客户', '请选择客户');
+    fillSelect(document.querySelector('#f-ctc [name=cust]'), '客户名称', '请选择客户');
+    fillSelect(document.querySelector('#f-ctc [name=main]'), '是否主联系人', '请选择');
+    fillSelect(document.querySelector('#f-ctc [name=src]'), '来源', '请选择来源');
+
+    fillFollowCust();
+    fillSelect(document.querySelector('#f-follow [name=status]'), '跟进状态', '请选择状态');
+
+    bindForm('f-order', function(f){
+      var p = { '产品型号': pv(f,'model'), '订单金额': pv(f,'amt','currency') };
+      var po = pv(f,'po'), pi = pv(f,'pi'), cu = pv(f,'cust','select'), st = pv(f,'status','select'),
+          ps = pv(f,'paystatus','select'), q = pv(f,'qty','number'), d = pv(f,'date','date'), n = pv(f,'note');
+      if (po.text) p['PO'] = po; if (pi.text) p['PI编号'] = pi; if (cu.select) p['关联客户'] = cu;
+      if (st.select) p['订单状态'] = st; if (ps.select) p['回款状态'] = ps;
+      if (q.number) p['订单数量'] = q; if (d.date) p['签约日期'] = d; if (n.text) p['备注'] = n;
+      return p;
+    }, 'm-order', 'ord');
+
+    bindForm('f-pay', function(f){
+      var p = { '关联订单': pv(f,'ref'), '回款金额': pv(f,'amt','currency') };
+      var cu = pv(f,'cust','select'), oa = pv(f,'oamt','currency'), d = pv(f,'date','date'),
+          w = pv(f,'way','select'), s = pv(f,'status','select'), n = pv(f,'note');
+      if (cu.select) p['客户'] = cu; if (oa.currency) p['订单金额'] = oa; if (d.date) p['回款日期'] = d;
+      if (w.select) p['回款方式'] = w; if (s.select) p['状态'] = s; if (n.text) p['备注'] = n;
+      return p;
+    }, 'm-payf', 'pay');
+
+    bindForm('f-inv', function(f){
+      var p = { '产品型号': pv(f,'model'), '库存数量': pv(f,'qty','number') };
+      var sh = pv(f,'ship'), wh = pv(f,'wh','select'), st = pv(f,'status','select'), n = pv(f,'note');
+      if (sh.text) p['发货编号'] = sh; if (wh.select) p['仓库'] = wh; if (st.select) p['库存状态'] = st;
+      p['更新日期'] = { date: new Date().toISOString().slice(0,10) };
+      if (n.text) p['备注'] = n;
+      return p;
+    }, 'm-inv', 'inv');
+
+    bindForm('f-prc', function(f){
+      var p = { '产品型号': pv(f,'model'), '客户单价': pv(f,'price','currency') };
+      var cu = pv(f,'cust','select'), sd = pv(f,'std','currency'), d = pv(f,'date','date'), n = pv(f,'note');
+      if (cu.select) p['客户'] = cu; if (sd.currency) p['标准价'] = sd;
+      if (sd.currency && p['客户单价'].currency) p['折扣率'] = { number: p['客户单价'].currency / sd.currency };
+      if (d.date) p['生效日期'] = d; if (n.text) p['备注'] = n;
+      return p;
+    }, 'm-prc', 'prc');
+
+    bindForm('f-ctc', function(f){
+      var nm = pv(f,'name'), cu = pv(f,'cust','select');
+      if (!cu.select || !nm.text) { throw new Error('请填写客户与姓名'); }
+      var p = { '客户名称': cu, '姓名': nm };
+      var t = pv(f,'title'), m = pv(f,'mail'), tl = pv(f,'tel'), mn = pv(f,'main','select'), sc = pv(f,'src','select'), no = pv(f,'note');
+      if (t.text) p['职位'] = t;
+      if (m.text) p['邮箱'] = { email: m.text };
+      if (tl.text) p['电话'] = { phone_number: tl.text };
+      if (mn.select) p['是否主联系人'] = mn;
+      if (sc.select) p['来源'] = sc;
+      if (no.text) p['备注'] = no;
+      return p;
+    }, 'm-ctc', 'ctc');
+
+    var ff = el('f-follow');
+    ff.addEventListener('submit', function(e){
+      e.preventDefault();
+      var m = el('m-follow');
+      var name = v(ff, 'cust');
+      var rec = null;
+      DATA.cust.forEach(function(r){ if (r['客户名称'] === name) rec = r; });
+      if (!rec){ m.className = 'msg err'; m.textContent = '请选择客户'; return; }
+      var props = {};
+      var st = pv(ff,'status','select'), nx = pv(ff,'next','date'), ct = pv(ff,'contact'), tl = pv(ff,'tel'), ml = pv(ff,'mail');
+      if (st.select) props['跟进状态'] = st;
+      if (nx.date) props['下次跟进日期'] = nx;
+      if (ct.text) props['联系人'] = ct;
+      if (tl.text) props['电话'] = { phone_number: tl.text };
+      if (ml.text) props['邮箱'] = { email: ml.text };
+      if (!Object.keys(props).length){ m.className = 'msg err'; m.textContent = '请至少填写一项'; return; }
+      db.updateRecord({ databaseId: 'mAieGRu9CJg5tFtnDDZpxF', recordId: recId(rec), properties: props }).then(function(){
+        m.className = 'msg ok'; m.textContent = '跟进信息已更新';
+        refresh('cust');
+      }).catch(function(err){
+        console.error('[database] updateRecord failed:', err);
+        m.className = 'msg err'; m.textContent = '更新失败，请重试';
+      });
+    });
+    restoreCache();
+  }
+
+  // ---------- refresh ----------
+  function refresh(which){
+    if (!which || which === 'cust') loadAll('cust', function(rows){ DATA.cust = rows; fillFollowCust(); renderOverview(); });
+    if (!which || which === 'ord') loadAll('ord', function(rows){ DATA.ord = rows; renderOrders(); renderOverview(); });
+    if (!which || which === 'pay') loadAll('pay', function(rows){ DATA.pay = rows; renderPays(); renderOverview(); });
+    if (!which || which === 'inv') loadAll('inv', function(rows){ DATA.inv = rows; renderInv(); renderOverview(); });
+    if (!which || which === 'quote') loadAll('quote', function(rows){ DATA.quote = rows; DATA.base = rows; renderBase(); });
+    if (!which || which === 'ask') loadAll('ask', function(rows){ DATA.ask = rows; agRows = rows; agRender(); });
+    if (!which || which === 'prc') loadAll('prc', function(rows){ DATA.prc = rows; renderPrc(); });
+    if (!which || which === 'hist') loadAll('hist', function(rows){ DATA.hist = rows; fillHistCust(); renderHist(); });
+    if (!which || which === 'unf') loadAll('unf', function(rows){ DATA.unf = rows; fillUnfCust(); renderUnf(); });
+    if (!which || which === 'ctc') loadAll('ctc', function(rows){ DATA.ctc = rows; renderContacts(); });
+
+    if (!which || which === 'sync') loadAll('sync', function(rows){ DATA.sync = rows; renderSync(); });
+    if (!which || which === 'tpl') loadAll('tpl', function(rows){ DATA.tpl = rows; renderEmailTemplate(); });
+    if (!which || which === 'osd') loadAll('osd', function(rows){ DATA.osd = rows; fillOsdCust(); });
+    if (!which || which === 'snap') loadAll('snap', function(rows){ DATA.snap = rows; });
+  }
+
+  // ---------- 生成报价图 ----------
+  function matchQuoteProduct(invName){
+    var base = String(invName || '').replace(/\*\d+/g, '').trim();
+    var b = base.toLowerCase();
+    var alias = {
+      'H30T':'DJI Zenmuse H30T','DOCK 3':'DJI Dock 3','Matrice 400':'DJI Matrice 400 (M400)',
+      'Zenmuse L3':'DJI Zenmuse L3','M3M':'DJI Mavic 3 Multispectral','M4E':'DJI Matrice 4E (M4E)',
+      'Matrice 4T':'DJI Matrice 4T (M4T)','Matrice 4D':'DJI Matrice 4D','Zenmuse S1':'Zenmuse S1',
+      'Zenmuse V1':'DJI Zenmuse V1 Speaker','D-RTK3中继站固定部署版':'D-RTK 3 Relay Fixed Deployment Version',
+      'D-RTK3多功能基站':'DJI D-RTK 3 Multifunctional Station',
+      'M4系列电池':'DJI Matrice 4 Series Battery','M4D电池':'DJI Matrice 4D Series Battery',
+      'WB37电池':'DJI WB37 Intelligent Battery (4920mAh)','TB100电池':'DJI TB100 Intelligent Battery',
+      'BS100电池箱':'DJI BS100 Intelligent Battery Station','AL1':'DJI Zenmuse AL1',
+      'DJI RC PLUS 2':'DJI RC Plus 2 Controller',
+      'DJI Matrice 4 行业系列螺旋桨':'DJI Matrice 4 Series Propellers',
+      'DJI 240W 桌面充电器':'DJI 240W Power Adapter for Matrice 4/4D Series',
+      'DJI Matrice 4D 系列 240W 充电管家':'DJI 240W Charging Hub for Matrice 4D Series'
+    };
+    for (var k in alias){ if (b === k.toLowerCase()) return alias[k]; }
+    var best = null;
+    (DATA.quote || []).forEach(function(q){
+      var qn = String(q['产品名'] || '').toLowerCase();
+      if (!qn) return;
+      if (qn === b) { best = q['产品名']; return; }
+      if (qn.indexOf(b) !== -1 || b.indexOf(qn) !== -1){
+        if (!best || qn.length > best.length) best = q['产品名'];
+      }
+    });
+    return best;
+  }
+
+  function etaOf(status){
+    var s = String(status || '');
+    // 与 build_quote_image_v2.py 的 eta_of 完全同口径（2026-10-30 修：补回 8-12 Days 档）
+    // 清关中 -> 3-5 Days；「等待/待确认航班」优先 -> 12-15 Days；
+    // 航班在途/在途（航班已定）-> 8-12 Days；在美仓 / 发往美国（航班已定）-> On Hand
+    if (s.indexOf('清关') !== -1) return '3-5 Days';
+    if (s.indexOf('待') !== -1 || s.indexOf('等待') !== -1) return '12-15 Days';
+    if (s.indexOf('航班') !== -1 || s.indexOf('在途') !== -1) return '8-12 Days';
+    if (s.indexOf('在美仓') !== -1) return 'On Hand';
+    if (s.indexOf('发美国') !== -1) return 'On Hand';
+    return 'On Hand';
+  }
+
+  // 含 Strap 字样但**不是**单独背带的固定套装，必须保留（否则会被误杀，Bug #6）
+  var STRAP_KEEP = { 'DJI Matrice 4TD with RC Plus 2 and Carrying Case Strap': 1 };
+
+  // 优先读「报价图快照」表（由 build_quote_image_v2.py 写入）。
+  // 单一事实源：页面与 PNG 同源，杜绝两套实现算出不同结果（Bug #2）。
+  function quoteRowsFromSnapshot(){
+    var s = DATA.snap || [];
+    if (!s.length) return null;
+    return {
+      batch: s[0]['批次'] || '',
+      src: s[0]['源Excel'] || '',
+      rows: s.map(function(r){
+        return { product: String(r['产品名'] || ''), qty: num(r['数量']),
+                 price: num(r['单价']), eta: String(r['ETA'] || ''),
+                 moq: num(r['MOQ']) || 1 };
+      }).filter(function(r){ return r.product; })
+    };
+  }
+
+  function genQuoteRows(){
+    var snap = quoteRowsFromSnapshot();
+    if (snap && snap.rows.length) return snap.rows;
+    // 兜底：脚本还没跑过时，用库存表 + 通用报价表现算（口径与脚本保持一致）
+    var qmap = {};
+    (DATA.quote || []).forEach(function(q){ if (q['产品名']) qmap[q['产品名']] = q; });
+    var agg = {};
+    DATA.inv.forEach(function(r){
+      if (r['仓库'] && r['仓库'] !== '美仓-订单外') return;
+      var m = String(r['产品型号'] || '');
+      var qty = num(r['库存数量']);
+      if (qty <= 0) return;
+      var prod = matchQuoteProduct(m);
+      // 单独背带不报价；含 Strap 的固定套装保留
+      if (/背带|strap/i.test(m) && !STRAP_KEEP[prod]) return;
+      if (!prod) return;
+      var q = qmap[prod];
+      if (!q || !q['常规售价']) return;
+      var eta = etaOf(r['库存状态']);
+      // 同产品不同 ETA 必须分行（规则 §5）：不得把在途批次并入现货
+      var key = prod + '||' + eta;
+      if (!agg[key]) {
+        agg[key] = { product: prod, qty: 0, price: num(q['常规售价']),
+                     eta: eta, moq: (q['MOQ'] || 1) };
+      }
+      // 数量已是件数(Units)，不再乘型号里的 *N（规则 §2，避免重复计算）
+      agg[key].qty += qty;
+    });
+    var rank = { 'On Hand':0, '3-5 Days':1, '8-12 Days':2, '12-15 Days':3 };
+    var rows = Object.keys(agg).map(function(k){ return agg[k]; });
+    rows.sort(function(a, b){
+      var ra = rank[a.eta] === undefined ? 9 : rank[a.eta];
+      var rb = rank[b.eta] === undefined ? 9 : rank[b.eta];
+      if (ra !== rb) return ra - rb;
+      return b.qty - a.qty;
+    });
+    return rows;
+  }
+
+  function renderQuotePreview(){
+    var rows = genQuoteRows();
+    var note = el('quote-note');
+    if (!rows.length){
+      note.textContent = '没有可出图的产品（可能库存表还没同步，或订单外库存为空）。';
+      el('quote-preview').innerHTML = '';
+      return;
+    }
+    var total = 0;
+    rows.forEach(function(r){ total += r.qty * r.price; });
+    var snap = quoteRowsFromSnapshot();
+    var srcTxt = (snap && snap.rows.length)
+      ? '数据来源：报价图快照（脚本 ' + (snap.batch || '') + ' 生成，源表 ' + (snap.src || '') + '）。'
+      : '数据来源：库存表 + 通用报价表现算（脚本尚未生成快照，建议先跑 build_quote_image_v2.py）。';
+    note.textContent = '共 ' + rows.length + ' 个产品，可售库存总货值 $' + total.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + '。口径：美仓订单外库存；同产品不同 ETA 分行；币种 USD，MOQ 按整箱，不含税费运费。' + srcTxt;
+    var h = '<table style="width:100%;border-collapse:collapse;font-size:13px;color:#1A2233"><thead><tr>' +
+      '<th style="text-align:left;padding:8px 10px;border-bottom:2px solid #1A2233">Product</th>' +
+      '<th style="text-align:right;padding:8px 10px;border-bottom:2px solid #1A2233">Available Qty</th>' +
+      '<th style="text-align:right;padding:8px 10px;border-bottom:2px solid #1A2233">Unit Price (USD)</th>' +
+      '<th style="text-align:center;padding:8px 10px;border-bottom:2px solid #1A2233">ETA</th>' +
+      '<th style="text-align:center;padding:8px 10px;border-bottom:2px solid #1A2233">Units / Carton (MOQ)</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function(r){
+      h += '<tr><td style="padding:7px 10px;border-bottom:1px solid #EEF1F5">' + escapeHtml(r.product) + '</td>' +
+        '<td style="text-align:right;padding:7px 10px;border-bottom:1px solid #EEF1F5">' + r.qty + '</td>' +
+        '<td style="text-align:right;padding:7px 10px;border-bottom:1px solid #EEF1F5">$' + r.price.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + '</td>' +
+        '<td style="text-align:center;padding:7px 10px;border-bottom:1px solid #EEF1F5">' + escapeHtml(r.eta) + '</td>' +
+        '<td style="text-align:center;padding:7px 10px;border-bottom:1px solid #EEF1F5">' + escapeHtml(String(r.moq)) + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    el('quote-preview').innerHTML = h;
+  }
+
+  function downloadQuotePng(){
+    var rows = genQuoteRows();
+    if (!rows.length){ alert('没有可出图的产品'); return; }
+    var pad = 24, lh = 30, th = 40, w = 960;
+    var h = th + rows.length * lh + 90;
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#1A2233';
+    ctx.font = '600 20px sans-serif';
+    ctx.fillText('Sungavan', pad, 30);
+    ctx.font = '13px sans-serif';
+    ctx.fillStyle = '#5A6B7C';
+    var snap = quoteRowsFromSnapshot();
+    var qdate = (snap && snap.batch) ? String(snap.batch).slice(0, 10)
+              : new Date().toISOString().slice(0, 10);
+    ctx.fillText('Available Inventory & Quotation  ·  ' + qdate, pad, 50);
+    // 表头
+    var colX = [pad, 620, 740, 820, 900];
+    var colAlign = ['left','right','right','center','center'];
+    ctx.font = '700 13px sans-serif'; ctx.fillStyle = '#1A2233';
+    var heads = ['Product','Qty','Unit Price','ETA','MOQ'];
+    heads.forEach(function(t,i){
+      ctx.textAlign = colAlign[i];
+      ctx.fillText(t, colX[i], th - 10);
+    });
+    ctx.fillStyle = '#1A2233'; ctx.fillRect(pad, th - 2, w - pad*2, 1.5);
+    // 数据行
+    ctx.font = '13px sans-serif';
+    rows.forEach(function(r, idx){
+      var y = th + idx * lh + 20;
+      ctx.fillStyle = '#1A2233';
+      ctx.textAlign = 'left'; ctx.fillText(r.product, pad, y);
+      ctx.textAlign = 'right'; ctx.fillText(String(r.qty), 640, y);
+      ctx.textAlign = 'right'; ctx.fillText('$' + r.price.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}), 800, y);
+      ctx.textAlign = 'center'; ctx.fillText(r.eta, 830, y);
+      ctx.textAlign = 'center'; ctx.fillText(String(r.moq), 910, y);
+    });
+    // 脚注
+    var fy = th + rows.length * lh + 40;
+    ctx.font = '11px sans-serif'; ctx.fillStyle = '#5A6B7C'; ctx.textAlign = 'left';
+    ctx.fillText('All prices in USD. MOQ by carton. Taxes and freight not included. ETA = time to US warehouse availability, not a guaranteed delivery date.', pad, fy);
+    var a = document.createElement('a');
+    a.download = 'Sungavan_Inventory_Quotation_' + qdate.replace(/-/g, '') + '.png';
+    a.href = cv.toDataURL('image/png');
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+
+  // ---------- 生成还款图 ----------
+  function fillOsdCust(){
+    var sel = el('osd-cust');
+    if (!sel) return;
+    var keep = sel.value;
+    var names = {};
+    (DATA.osd || []).forEach(function(r){ if (r['客户']) names[r['客户']] = 1; });
+    var cs = '<option value="">选择客户</option>';
+    Object.keys(names).sort().forEach(function(c){ cs += '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; });
+    sel.innerHTML = cs;
+    sel.value = keep;
+  }
+
+  function osdRows(cust){
+    // 按 (PO, PI) 分组，返回 [{po, pi, items:[{product,qty,amt}], total}]
+    var rows = (DATA.osd || []).filter(function(r){ return !cust || r['客户'] === cust; });
+    var order = [], map = {};
+    rows.forEach(function(r){
+      var po = String(r['PO'] || '');
+      var pi = String(r['PI编号'] || '');
+      var key = po + '\u0001' + pi;
+      if (!map[key]){ map[key] = { po: po, pi: pi, items: [], total: 0 }; order.push(map[key]); }
+      map[key].items.push({ product: String(r['产品名称'] || ''), qty: Number(r['数量'] || 0), price: Number(r['单价'] || 0), amt: Number(r['待回款金额'] || 0) });
+      map[key].total += Number(r['待回款金额'] || 0);
+    });
+    return order;
+  }
+
+  function money2(v){ return '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  function renderOutstanding(){
+    var cust = el('osd-cust').value;
+    if (!cust){ el('osd-note').style.display = 'block'; el('osd-note').textContent = '请先选择客户'; el('osd-preview').style.display = 'none'; el('btn-dl-osd').style.display = 'none'; return; }
+    var groups = osdRows(cust);
+    if (!groups.length){ el('osd-note').style.display = 'block'; el('osd-note').textContent = '该客户暂无待回款明细'; el('osd-preview').style.display = 'none'; el('btn-dl-osd').style.display = 'none'; return; }
+    // 构建 HTML 预览（rowspan 真合并）
+    var totalAll = 0;
+    var h = '<table><colgroup><col style="width:96px"><col style="width:168px"><col><col style="width:64px"><col style="width:118px"><col style="width:150px"></colgroup>' +
+            '<thead><tr><th>PO</th><th>PI</th><th class="prod">Product</th><th>Qty</th><th>Unit Price (USD)</th><th>Outstanding Balance (USD)</th></tr></thead><tbody>';
+    groups.forEach(function(g){
+      var span = g.items.length;
+      g.items.forEach(function(it, idx){
+        h += '<tr>';
+        if (idx === 0){
+          h += '<td class="osd-merge" rowspan="' + span + '">' + escapeHtml(g.po || '—') + '</td>';
+          h += '<td class="osd-merge" rowspan="' + span + '">' + escapeHtml(g.pi || '') + '</td>';
+        }
+        h += '<td class="prod">' + escapeHtml(it.product) + '</td>';
+        h += '<td class="osd-num">' + it.qty + '</td>';
+        h += '<td class="osd-num">' + money2(it.price) + '</td>';
+        if (idx === 0){
+          h += '<td class="osd-num osd-merge" rowspan="' + span + '">' + money2(g.total) + '</td>';
+        }
+        h += '</tr>';
+      });
+      totalAll += g.total;
+    });
+    h += '<tr class="osd-total"><td colspan="5" style="text-align:left">Total</td><td class="osd-num">' + money2(totalAll) + '</td></tr>';
+    h += '</tbody></table>';
+    el('osd-preview').innerHTML = h;
+    el('osd-preview').style.display = 'block';
+    el('osd-note').style.display = 'none';
+    el('btn-dl-osd').style.display = '';
+  }
+
+  function downloadOutstandingPng(){
+    var cust = el('osd-cust').value;
+    if (!cust){ alert('请先选择客户'); return; }
+    var groups = osdRows(cust);
+    if (!groups.length){ alert('该客户暂无待回款明细'); return; }
+    // canvas 画六列表格：PO | PI | Product | Qty | Unit Price (USD) | Outstanding Balance (USD)
+    var pad = 26, th = 42, lh = 34, trH = 38;
+    var colW = { po: 110, pi: 210, prod: 340, qty: 70, price: 132, amt: 172 };
+    var totalW = colW.po + colW.pi + colW.prod + colW.qty + colW.price + colW.amt;
+    var W = pad * 2 + totalW;
+    var dataRows = 0; groups.forEach(function(g){ dataRows += g.items.length; });
+    var H = 74 + th + dataRows * lh + trH + pad;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    // 标题
+    ctx.fillStyle = '#111'; ctx.font = '700 19px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('Outstanding Balance — ' + cust, pad, 40);
+    // 列起点
+    var x0 = pad, y0 = 74, acc = x0, xCol = {};
+    ['po','pi','prod','qty','price','amt'].forEach(function(k){ xCol[k] = acc; acc += colW[k]; });
+    var xEnd = x0 + totalW, gridH = th + dataRows * lh + trH;
+    // 表头（浅蓝灰）
+    ctx.fillStyle = '#DFE7F0'; ctx.fillRect(x0, y0, totalW, th);
+    ctx.fillStyle = '#1F2937'; ctx.font = '700 12.5px sans-serif'; ctx.textBaseline = 'middle';
+    [['PO','po','center'],['PI','pi','center'],['Product','prod','left'],
+     ['Qty','qty','right'],['Unit Price (USD)','price','right'],['Outstanding Balance (USD)','amt','right']
+    ].forEach(function(hh){
+      var cx = xCol[hh[1]];
+      ctx.textAlign = hh[2];
+      var tx = hh[2] === 'left' ? cx + 10 : (hh[2] === 'right' ? cx + colW[hh[1]] - 10 : cx + colW[hh[1]] / 2);
+      ctx.fillText(hh[0], tx, y0 + th / 2);
+    });
+    ctx.textBaseline = 'alphabetic';
+    // 长产品名不截断：先按列宽缩字号，仍放不下才省略
+    function fitFont(text, maxW){
+      var size = 13, out = text;
+      ctx.font = size + 'px sans-serif';
+      while (ctx.measureText(out).width > maxW && size > 9.5){ size -= 0.5; ctx.font = size + 'px sans-serif'; }
+      if (ctx.measureText(out).width > maxW){
+        while (out.length > 1 && ctx.measureText(out + '…').width > maxW) out = out.slice(0, -1);
+        out = out + '…';
+      }
+      return out;
+    }
+    // 数据行（白色，无斑马纹）+ 合并单元格
+    var y = y0 + th, totalAll = 0;
+    groups.forEach(function(g){
+      var startY = y;
+      g.items.forEach(function(it){
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(x0, y, totalW, lh);
+        ctx.fillStyle = '#111'; ctx.textAlign = 'left';
+        var ptxt = fitFont(it.product, colW.prod - 20);
+        ctx.fillText(ptxt, xCol.prod + 10, y + lh / 2 + 4.5);
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(it.qty), xCol.qty + colW.qty - 10, y + lh / 2 + 4.5);
+        ctx.fillText(money2(it.price), xCol.price + colW.price - 10, y + lh / 2 + 4.5);
+        y += lh;
+      });
+      // PO / PI 居中、Outstanding 右对齐，均垂直居中
+      var cy = startY + (g.items.length * lh) / 2 + 4.5;
+      ctx.fillStyle = '#111'; ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(g.po || '—', xCol.po + colW.po / 2, cy);
+      ctx.fillText(g.pi || '', xCol.pi + colW.pi / 2, cy);
+      ctx.textAlign = 'right';
+      ctx.fillText(money2(g.total), xCol.amt + colW.amt - 10, cy);
+      ctx.font = '13px sans-serif';
+      totalAll += g.total;
+    });
+    // Total 行（浅蓝灰）
+    var ty = y0 + th + dataRows * lh;
+    ctx.fillStyle = '#DFE7F0'; ctx.fillRect(x0, ty, totalW, trH);
+    ctx.fillStyle = '#111'; ctx.font = '700 13.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('Total', x0 + 10, ty + trH / 2 + 5);
+    ctx.textAlign = 'right'; ctx.fillText(money2(totalAll), xEnd - 10, ty + trH / 2 + 5);
+    // 细深色网格线
+    ctx.strokeStyle = '#6B7A8F'; ctx.lineWidth = 1;
+    ctx.strokeRect(x0 + 0.5, y0 + 0.5, totalW - 1, gridH - 1);
+    ['po','pi','prod','qty','price'].forEach(function(k){
+      var cx = Math.round(xCol[k] + colW[k]) + 0.5;
+      ctx.beginPath(); ctx.moveTo(cx, y0); ctx.lineTo(cx, y0 + gridH); ctx.stroke();
+    });
+    // 组间画整行横线；组内横线只画 Product~Unit Price，不穿过合并单元格
+    var ry = y0 + th;
+    groups.forEach(function(g){
+      var hb = Math.round(ry) + 0.5;
+      ctx.beginPath(); ctx.moveTo(x0, hb); ctx.lineTo(xEnd, hb); ctx.stroke();
+      for (var i = 1; i < g.items.length; i++){
+        ry += lh;
+        var hi = Math.round(ry) + 0.5;
+        ctx.beginPath(); ctx.moveTo(xCol.prod, hi); ctx.lineTo(xCol.amt, hi); ctx.stroke();
+      }
+      ry += lh;
+    });
+    var a = document.createElement('a');
+    a.download = cust + '_Outstanding_Balance.png';
+    a.href = cv.toDataURL('image/png');
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+
+  function bindOutstandingButtons(){
+    var b = el('btn-osd');
+    if (b) b.addEventListener('click', renderOutstanding);
+    var d = el('btn-dl-osd');
+    if (d) d.addEventListener('click', downloadOutstandingPng);
+  }
+
+  function bindQuoteButtons(){
+    var b = el('btn-quote');
+    // 每次点击都重新读快照，保证拿到脚本最新一次生成的结果
+    if (b) b.addEventListener('click', function(){
+      el('quote-card').style.display = '';
+      loadAll('snap', function(rows){ DATA.snap = rows; renderQuotePreview(); });
+    });
+    var d = el('btn-dl-quote');
+    if (d) d.addEventListener('click', downloadQuotePng);
+  }
+
+  function initFilters(){
+    fillSelect(el('f-cust'), '关联客户', '全部客户');
+    fillSelect(el('f-status'), '订单状态', '全部状态');
+    fillSelect(el('f-pay'), '回款状态', '全部回款状态');
+    fillSelect(el('pf-cust'), '客户', '全部客户');
+    fillSelect(el('pf-status'), '状态', '全部状态');
+    fillSelect(el('q-cust'), '客户', '全部客户');
+    var o = '<option value="">全部客户</option>';
+    (OPT['关联客户'] || []).forEach(function(x){ o += '<option value="' + escapeHtml(x.text) + '">' + escapeHtml(x.text) + '</option>'; });
+    el('f-cust').innerHTML = o;
+    el('f-cust').onchange = renderOrders;
+    el('f-status').onchange = renderOrders;
+    el('f-pay').onchange = renderOrders;
+    el('f-kw').oninput = renderOrders;
+    el('f-reset').onclick = function(){
+      el('f-cust').value = ''; el('f-status').value = ''; el('f-pay').value = ''; el('f-kw').value = ''; renderOrders();
+    };
+    el('pf-cust').onchange = renderPays;
+    el('pf-status').onchange = renderPays;
+    el('pf-kw').oninput = renderPays;
+    el('if-kw').oninput = renderInv;
+    el('q-cust').onchange = renderPrc;
+    el('q-kw').oninput = renderPrc;
+    el('q-mode').onchange = renderPrc;
+    el('hi-cust').onchange = renderHist;
+    el('hi-kw').oninput = renderHist;
+    el('hi-excl').onchange = renderHist;
+    el('bq-kw').oninput = renderBase;
+    el('bq-cat').onchange = renderBase;
+    el('bq-miss').onchange = renderBase;
+    el('unf-cust').onchange = renderUnf;
+    el('unf-kw').oninput = renderUnf;
+    el('unf-miss').onchange = renderUnf;
+    el('unf-reset').onclick = function(){
+      el('unf-cust').value = ''; el('unf-kw').value = ''; el('unf-miss').checked = false; renderUnf();
+    };
+    fillSelect(el('ct-fcust'), '客户名称', '全部客户');
+    fillCustSel(el('ct-cust'), '选择客户');
+    if (el('ct-cust')) el('ct-cust').onchange = function(){
+      if (el('ct-fcust')) el('ct-fcust').value = el('ct-cust').value;
+      renderContacts();
+    };
+    if (el('ct-fcust')) el('ct-fcust').onchange = renderContacts;
+    if (el('ct-kw')) el('ct-kw').oninput = renderContacts;
+  }
+
+  // ---------- boot ----------
+  if (!hasDb()){
+    ['rank-cust','pay-prog','dist-status','follow-list'].forEach(function(id){ el(id).innerHTML = '<div class="empty">请在资料库中打开本页以读取数据</div>'; });
+    ['tb-ctc'].forEach(function(id){ el(id).innerHTML = '<tr><td colspan="8" class="empty">请在资料库中打开本页以读取数据</td></tr>'; });
+    if (el('tb-unf')) el('tb-unf').innerHTML = '<tr><td colspan="7" class="empty">请在资料库中打开本页以读取数据</td></tr>';
+  } else {
+    var pending = 6;
+    function done(){ pending--; if (!pending){ initFilters(); initForms(); bindCopy(); bindQuoteButtons(); bindEmailTemplate(); bindOutstandingButtons(); refresh(); } }
+    getSchema('cust', done);
+    getSchema('ord', done);
+    getSchema('pay', done);
+    getSchema('inv', done);
+    getSchema('prc', done);
+    getSchema('ctc', done);
+  }
+})();
+</script>
+</body>
+</html>

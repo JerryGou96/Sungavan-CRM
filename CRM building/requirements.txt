@@ -1,0 +1,10 @@
+# CRM 独立版依赖
+# 说明：本地 Web 服务与数据层（web/serve.py、src/local_db.py、src/dbx.py）
+#       只用 Python 标准库，零依赖即可运行。
+#       下面两项仅在用到「Excel 同步」和「出图」时才需要。
+openpyxl>=3.1
+Pillow>=10.0
+
+# 可选（仅 macOS 回款截图 OCR 功能，非 macOS 可跳过 osd_ocr.py）：
+# pyobjc-framework-Vision>=10.0
+# pyobjc-framework-Foundation>=10.0

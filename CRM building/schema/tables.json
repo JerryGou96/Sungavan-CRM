@@ -1,0 +1,821 @@
+{
+  "schema_version": "1.0",
+  "description": "无人机销售 CRM 的 14 张数据表结构。字段口径来自运维手册 v1.12。所有客户名称均为占位示例，本文件不包含任何真实业务记录。",
+  "id_note": "database_id 沿用原系统 ID，仅为保持页面与脚本中的字面量引用一致；本地版用 SQLite 存储，ID 只作逻辑键，不指向任何云端资源。",
+  "tables": [
+    {
+      "key": "cust",
+      "name": "客户",
+      "id": "mAieGRu9CJg5tFtnDDZpxF",
+      "fields": [
+        {
+          "name": "客户名称",
+          "type": "text"
+        },
+        {
+          "name": "联系人",
+          "type": "text"
+        },
+        {
+          "name": "电话",
+          "type": "phone"
+        },
+        {
+          "name": "邮箱",
+          "type": "email"
+        },
+        {
+          "name": "行业",
+          "type": "select"
+        },
+        {
+          "name": "客户等级",
+          "type": "select"
+        },
+        {
+          "name": "跟进状态",
+          "type": "select"
+        },
+        {
+          "name": "下次跟进日期",
+          "type": "date"
+        },
+        {
+          "name": "累计成交金额",
+          "type": "currency"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        },
+        {
+          "name": "官网",
+          "type": "url"
+        },
+        {
+          "name": "地址",
+          "type": "text"
+        }
+      ],
+      "select_options": {
+        "行业": [
+          "无人机经销",
+          "行业集成商",
+          "零售电商",
+          "维修服务",
+          "政府/公共安全"
+        ],
+        "客户等级": [
+          "A 重点",
+          "B 常规",
+          "C 观察"
+        ],
+        "跟进状态": [
+          "跟进中",
+          "已成交",
+          "待续约",
+          "流失",
+          "线索"
+        ]
+      }
+    },
+    {
+      "key": "ord",
+      "name": "订单",
+      "id": "pmbpu6H9ZTEOasM7J80G2C",
+      "fields": [
+        {
+          "name": "PO",
+          "type": "text"
+        },
+        {
+          "name": "PI编号",
+          "type": "text"
+        },
+        {
+          "name": "关联客户",
+          "type": "select"
+        },
+        {
+          "name": "产品型号",
+          "type": "text"
+        },
+        {
+          "name": "订单数量",
+          "type": "number"
+        },
+        {
+          "name": "订单金额",
+          "type": "currency"
+        },
+        {
+          "name": "签约日期",
+          "type": "date"
+        },
+        {
+          "name": "订单状态",
+          "type": "select"
+        },
+        {
+          "name": "回款状态",
+          "type": "select"
+        },
+        {
+          "name": "已发货数量",
+          "type": "number"
+        },
+        {
+          "name": "欠数",
+          "type": "number"
+        },
+        {
+          "name": "物流",
+          "type": "text"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        },
+        {
+          "name": "追踪号",
+          "type": "text"
+        },
+        {
+          "name": "物流信息",
+          "type": "text"
+        },
+        {
+          "name": "是否签收",
+          "type": "text"
+        },
+        {
+          "name": "最后更新时间",
+          "type": "text"
+        }
+      ],
+      "select_options": {
+        "关联客户": [
+          "示例客户A",
+          "示例客户B",
+          "示例客户C",
+          "示例客户D",
+          "示例客户E",
+          "示例客户F",
+          "示例客户G"
+        ],
+        "订单状态": [
+          "待发货",
+          "部分发货",
+          "已发货",
+          "已签收",
+          "已取消"
+        ],
+        "回款状态": [
+          "未回款",
+          "部分回款",
+          "已回款"
+        ]
+      }
+    },
+    {
+      "key": "pay",
+      "name": "回款",
+      "id": "TeGqPobi3s1st7GoF3PeBY",
+      "fields": [
+        {
+          "name": "关联订单",
+          "type": "text"
+        },
+        {
+          "name": "客户",
+          "type": "select"
+        },
+        {
+          "name": "回款金额",
+          "type": "currency"
+        },
+        {
+          "name": "订单金额",
+          "type": "currency"
+        },
+        {
+          "name": "回款日期",
+          "type": "date"
+        },
+        {
+          "name": "回款方式",
+          "type": "select"
+        },
+        {
+          "name": "状态",
+          "type": "select"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        },
+        {
+          "name": "最后更新时间",
+          "type": "text"
+        }
+      ],
+      "select_options": {
+        "客户": [
+          "示例客户A",
+          "示例客户B",
+          "示例客户C",
+          "示例客户D",
+          "示例客户E",
+          "示例客户F",
+          "示例客户G"
+        ],
+        "回款方式": [
+          "T/T 电汇",
+          "信用卡",
+          "支票",
+          "平台代收",
+          "其他"
+        ],
+        "状态": [
+          "未回款",
+          "部分回款",
+          "已回款"
+        ]
+      }
+    },
+    {
+      "key": "inv",
+      "name": "库存",
+      "id": "MBjGrKW7bzSzgA8xtPrtN9",
+      "fields": [
+        {
+          "name": "发货编号",
+          "type": "text"
+        },
+        {
+          "name": "产品型号",
+          "type": "text"
+        },
+        {
+          "name": "SKU",
+          "type": "text"
+        },
+        {
+          "name": "库存状态",
+          "type": "text"
+        },
+        {
+          "name": "库存数量",
+          "type": "number"
+        },
+        {
+          "name": "仓库",
+          "type": "select"
+        },
+        {
+          "name": "剩余可售",
+          "type": "number"
+        },
+        {
+          "name": "更新日期",
+          "type": "date"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        },
+        {
+          "name": "来源文件",
+          "type": "text"
+        },
+        {
+          "name": "最近更新时间",
+          "type": "text"
+        }
+      ],
+      "select_options": {
+        "仓库": [
+          "在美仓",
+          "在途",
+          "国内仓"
+        ]
+      }
+    },
+    {
+      "key": "prc",
+      "name": "售价（客户产品售价表）",
+      "id": "H12PKOWDKYUftu2Nn8DT6M",
+      "fields": [
+        {
+          "name": "产品型号",
+          "type": "text"
+        },
+        {
+          "name": "客户",
+          "type": "select"
+        },
+        {
+          "name": "客户单价",
+          "type": "currency"
+        },
+        {
+          "name": "标准价",
+          "type": "currency"
+        },
+        {
+          "name": "折扣率",
+          "type": "number"
+        },
+        {
+          "name": "最近成交日",
+          "type": "date"
+        },
+        {
+          "name": "生效日期",
+          "type": "date"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        }
+      ],
+      "select_options": {
+        "客户": [
+          "示例客户A",
+          "示例客户B",
+          "示例客户C",
+          "示例客户D",
+          "示例客户E",
+          "示例客户F",
+          "示例客户G"
+        ]
+      }
+    },
+    {
+      "key": "ctc",
+      "name": "联系人",
+      "id": "CLOP7O2vBoAjIy7yprrSsE",
+      "fields": [
+        {
+          "name": "客户名称",
+          "type": "select"
+        },
+        {
+          "name": "姓名",
+          "type": "text"
+        },
+        {
+          "name": "职位",
+          "type": "text"
+        },
+        {
+          "name": "邮箱",
+          "type": "email"
+        },
+        {
+          "name": "电话",
+          "type": "phone"
+        },
+        {
+          "name": "是否主联系人",
+          "type": "select"
+        },
+        {
+          "name": "来源",
+          "type": "select"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        }
+      ],
+      "select_options": {
+        "客户名称": [
+          "示例客户A",
+          "示例客户B",
+          "示例客户C",
+          "示例客户D",
+          "示例客户E",
+          "示例客户F",
+          "示例客户G"
+        ],
+        "是否主联系人": [
+          "是",
+          "否"
+        ],
+        "来源": [
+          "展会",
+          "官网询盘",
+          "老客户推荐",
+          "其他"
+        ]
+      }
+    },
+    {
+      "key": "sync",
+      "name": "同步日志",
+      "id": "1aFO35ueh09KWblR7yaYgC",
+      "fields": [
+        {
+          "name": "同步编号",
+          "type": "text"
+        },
+        {
+          "name": "同步日期",
+          "type": "date"
+        },
+        {
+          "name": "同步时间",
+          "type": "text"
+        },
+        {
+          "name": "源文件",
+          "type": "text"
+        },
+        {
+          "name": "订单新增",
+          "type": "number"
+        },
+        {
+          "name": "订单更新",
+          "type": "number"
+        },
+        {
+          "name": "回款新增",
+          "type": "number"
+        },
+        {
+          "name": "库存快照",
+          "type": "number"
+        },
+        {
+          "name": "客户新增",
+          "type": "number"
+        },
+        {
+          "name": "报价更新",
+          "type": "number"
+        },
+        {
+          "name": "执行方式",
+          "type": "select"
+        },
+        {
+          "name": "差异摘要",
+          "type": "text"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        }
+      ],
+      "select_options": {
+        "执行方式": [
+          "自动",
+          "手动"
+        ]
+      }
+    },
+    {
+      "key": "quote",
+      "name": "通用报价表（产品基准价主数据）",
+      "id": "sZIhhk2Ygvup8aizFSxqG6",
+      "fields": [
+        {
+          "name": "产品名",
+          "type": "text"
+        },
+        {
+          "name": "常规售价",
+          "type": "currency"
+        },
+        {
+          "name": "MOQ",
+          "type": "number"
+        },
+        {
+          "name": "更新日期",
+          "type": "date"
+        },
+        {
+          "name": "SKU",
+          "type": "text"
+        },
+        {
+          "name": "EAN",
+          "type": "text"
+        },
+        {
+          "name": "产品类别",
+          "type": "text"
+        },
+        {
+          "name": "数据来源",
+          "type": "text"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        }
+      ],
+      "select_options": {}
+    },
+    {
+      "key": "tpl",
+      "name": "邮件模板",
+      "id": "vMQAYp289t0314apSGjTqc",
+      "fields": [
+        {
+          "name": "模板名称",
+          "type": "text"
+        },
+        {
+          "name": "邮件主题",
+          "type": "text"
+        },
+        {
+          "name": "邮件正文",
+          "type": "text"
+        }
+      ],
+      "select_options": {}
+    },
+    {
+      "key": "osd",
+      "name": "待回款明细",
+      "id": "9JEOGEMv35eJZNyGI0mHTv",
+      "fields": [
+        {
+          "name": "客户",
+          "type": "text"
+        },
+        {
+          "name": "PO",
+          "type": "text"
+        },
+        {
+          "name": "PI编号",
+          "type": "text"
+        },
+        {
+          "name": "产品名称",
+          "type": "text"
+        },
+        {
+          "name": "数量",
+          "type": "number"
+        },
+        {
+          "name": "待回款金额",
+          "type": "currency"
+        },
+        {
+          "name": "单价",
+          "type": "currency"
+        }
+      ],
+      "select_options": {}
+    },
+    {
+      "key": "snap",
+      "name": "报价图快照",
+      "id": "jIXlg2aJKBM5pYv1XOA6IB",
+      "fields": [
+        {
+          "name": "批次",
+          "type": "text"
+        },
+        {
+          "name": "产品名",
+          "type": "text"
+        },
+        {
+          "name": "数量",
+          "type": "number"
+        },
+        {
+          "name": "单价",
+          "type": "currency"
+        },
+        {
+          "name": "ETA",
+          "type": "text"
+        },
+        {
+          "name": "MOQ",
+          "type": "number"
+        },
+        {
+          "name": "排序",
+          "type": "number"
+        },
+        {
+          "name": "源Excel",
+          "type": "text"
+        }
+      ],
+      "select_options": {}
+    },
+    {
+      "key": "hist",
+      "name": "客户历史成交价",
+      "id": "ajjVseYOLbM5U8o7YAZDIZ",
+      "fields": [
+        {
+          "name": "客户",
+          "type": "text"
+        },
+        {
+          "name": "原文型号",
+          "type": "text"
+        },
+        {
+          "name": "成交日期",
+          "type": "date"
+        },
+        {
+          "name": "成交单价",
+          "type": "currency"
+        },
+        {
+          "name": "数量",
+          "type": "number"
+        },
+        {
+          "name": "金额",
+          "type": "currency"
+        },
+        {
+          "name": "PO",
+          "type": "text"
+        },
+        {
+          "name": "PI",
+          "type": "text"
+        },
+        {
+          "name": "每箱数量",
+          "type": "number"
+        },
+        {
+          "name": "组合套装",
+          "type": "text"
+        },
+        {
+          "name": "官方标准价",
+          "type": "currency"
+        },
+        {
+          "name": "来源文件",
+          "type": "text"
+        },
+        {
+          "name": "批次",
+          "type": "text"
+        }
+      ],
+      "select_options": {}
+    },
+    {
+      "key": "ask",
+      "name": "小勾问答",
+      "id": "b2G9Di3TqZTOpUwAcv2mU0",
+      "fields": [
+        {
+          "name": "会话",
+          "type": "text"
+        },
+        {
+          "name": "类型",
+          "type": "text"
+        },
+        {
+          "name": "问题",
+          "type": "text"
+        },
+        {
+          "name": "状态",
+          "type": "text"
+        },
+        {
+          "name": "答案",
+          "type": "text"
+        },
+        {
+          "name": "提问时间",
+          "type": "text"
+        },
+        {
+          "name": "处理时间",
+          "type": "text"
+        },
+        {
+          "name": "产品名",
+          "type": "text"
+        },
+        {
+          "name": "SKU",
+          "type": "text"
+        },
+        {
+          "name": "EAN",
+          "type": "text"
+        },
+        {
+          "name": "产品类别",
+          "type": "text"
+        },
+        {
+          "name": "基准价",
+          "type": "currency"
+        },
+        {
+          "name": "每箱数量",
+          "type": "number"
+        },
+        {
+          "name": "备注",
+          "type": "text"
+        }
+      ],
+      "select_options": {
+        "类型": [
+          "问答",
+          "新增产品"
+        ],
+        "状态": [
+          "待回答",
+          "已回答",
+          "待确认",
+          "已写入",
+          "已拒绝"
+        ]
+      }
+    },
+    {
+      "key": "unf",
+      "name": "未履约订单",
+      "id": "PGo4Y4n2WiFGh1UEpXgZbl",
+      "fields": [
+        {
+          "name": "客户",
+          "type": "text"
+        },
+        {
+          "name": "PO",
+          "type": "text"
+        },
+        {
+          "name": "PI",
+          "type": "text"
+        },
+        {
+          "name": "产品名称",
+          "type": "text"
+        },
+        {
+          "name": "未履约数量",
+          "type": "number"
+        },
+        {
+          "name": "库存状态",
+          "type": "text"
+        },
+        {
+          "name": "美仓剩余缺口",
+          "type": "text"
+        },
+        {
+          "name": "已采购未交",
+          "type": "text"
+        },
+        {
+          "name": "状态备注",
+          "type": "text"
+        },
+        {
+          "name": "订单备注",
+          "type": "text"
+        },
+        {
+          "name": "倒数第三页",
+          "type": "text"
+        },
+        {
+          "name": "来源文件",
+          "type": "text"
+        },
+        {
+          "name": "批次",
+          "type": "text"
+        }
+      ],
+      "select_options": {
+        "倒数第三页": [
+          "已列",
+          "未列"
+        ]
+      }
+    }
+  ]
+}
